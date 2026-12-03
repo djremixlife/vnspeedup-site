@@ -1,0 +1,65 @@
+---
+// 越文只做一頁介紹（Andy 12/3 定）；不放表單，只放 Email
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+
+const services = [
+  { icon: 'search', t: 'Khảo sát thị trường Việt Nam', d: 'Đồng hành cùng doanh nghiệp Đài Loan đi khảo sát thực tế, gặp gỡ đối tác và nhà cung cấp.' },
+  { icon: 'building', t: 'Thành lập công ty & pháp lý', d: 'Tư vấn hình thức thành lập công ty, giấy phép, kế toán và văn phòng tại Việt Nam.' },
+  { icon: 'trend', t: 'Vận hành thương hiệu', d: 'Mạng xã hội, sàn thương mại điện tử và nội dung tiếng Việt do người Việt thực hiện.' },
+  { icon: 'globe', t: 'Website tiếng Việt & SEO', d: 'Xây dựng website tiếng Việt để khách hàng Việt Nam tìm thấy doanh nghiệp.' },
+  { icon: 'box', t: 'Chuỗi cung ứng & xuất nhập khẩu', d: 'Tìm nhà máy, gia công, thu mua và kết nối thương mại giữa Đài Loan và Việt Nam.' },
+  { icon: 'star', t: 'Sự kiện, chụp ảnh sản phẩm & nhà máy', d: 'Tổ chức sự kiện, chụp ảnh và quay phim sản phẩm, nhà máy tại Việt Nam.' },
+];
+---
+<Base lang="vi" title="Giới thiệu bằng tiếng Việt" description={`VnSpeedUp hỗ trợ doanh nghiệp Đài Loan gia nhập thị trường Việt Nam từ năm ${site.since}: khảo sát thị trường, thành lập công ty, vận hành thương hiệu, chuỗi cung ứng và hợp tác thương mại.`}>
+  <section class="hero hero-plain">
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">VnSpeedUp</div>
+          <h1>Cầu nối doanh nghiệp <br /><span>Đài Loan – Việt Nam.</span></h1>
+        </div>
+        <div class="side">
+          <p>Từ năm {site.since}, VnSpeedUp có mặt tại Việt Nam và Đài Loan, đồng hành cùng doanh nghiệp Đài Loan từ khảo sát thị trường, thành lập công ty đến vận hành và hợp tác thương mại tại Việt Nam.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href={`mailto:${site.email}`}><Icon name="mail" size={18} /> Liên hệ qua Email</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-soft">
+    <div class="wrap">
+      <div class="sec-head"><div class="eyebrow">Dịch vụ</div><h2>Chúng tôi làm gì</h2></div>
+      <div class="grid grid-3">
+        {services.map((s) => (
+          <div class="card">
+            <div class="ic"><Icon name={s.icon} /></div>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </div>
+        ))}
+        <div class="card card-dash">
+          <div class="ic"><Icon name="more" /></div>
+          <h3>Hợp tác khác</h3>
+          <p>Các nhu cầu hợp tác xuyên biên giới khác, hãy gửi email cho chúng tôi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-end">
+    <div class="wrap">
+      <div class="cta-box">
+        <div>
+          <h2>Bạn là đối tác hoặc doanh nghiệp tại Việt Nam?</h2>
+          <p>Hãy gửi email giới thiệu ngắn về công ty và nhu cầu hợp tác, chúng tôi sẽ phản hồi trong 1–2 ngày làm việc.</p>
+        </div>
+        <a class="btn btn-primary" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </div>
+  </section>
+</Base>

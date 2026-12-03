@@ -1,0 +1,19 @@
+---
+// 四階段流程表（首頁首屏、服務總覽共用）
+import { steps, services, servicePath, extraTags } from '../data/services';
+---
+<div class="flow">
+  <ol>
+    {steps.map((st) => (
+      <li>
+        <div class="ph">STEP {st.no}</div>
+        <h3>{st.title}</h3>
+        <div class="bar"></div>
+        <ul class="tags">
+          {services.filter((s) => s.step === st.key).map((s) => <li><a href={servicePath(s.slug)}>{s.name}</a></li>)}
+          {extraTags[st.key].map((t) => <li><a href={t.href}>{t.label}</a></li>)}
+        </ul>
+      </li>
+    ))}
+  </ol>
+</div>

@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaEnd from '../components/CtaEnd.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', (p) => !p.data.draft))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const fmt = (d: Date) => d.toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Taipei' });
+---
+<Base title="越南市場文章" description="越南市場、電商、行銷與經商環境相關文章，給準備進入越南的台灣企業參考。">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="/">首頁</a> / 越南市場文章</p>
+      <h1>越南市場文章</h1>
+      <p class="lead">越南市場、電商、行銷與經商環境的整理。部分文章寫於較早年份，數據與法規以最新公告為準。</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="post-list">
+        {posts.map((p) => (
+          <a class="post-item" href={`/${p.id}/`}>
+            {p.data.image ? <img src={p.data.image} alt="" loading="lazy" width="200" height="120" /> : <div></div>}
+            <div>
+              <h3>{p.data.title}</h3>
+              <p class="muted">{fmt(p.data.pubDate)}{p.data.categories.length > 0 && `・${p.data.categories.join('、')}`}</p>
+              <p>{p.data.description}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaEnd />
+</Base>

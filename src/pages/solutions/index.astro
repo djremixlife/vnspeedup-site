@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import FlowTable from '../../components/FlowTable.astro';
+import Icon from '../../components/Icon.astro';
+import { contactPath } from '../../data/site';
+import CtaEnd from '../../components/CtaEnd.astro';
+import { steps, services, servicePath } from '../../data/services';
+---
+<Base title="服務項目" description="VnSpeedUp越南跨境加速器的服務：市場考察陪同、越南公司設立與法務、品牌營運、供應鏈與進出口、越文網站與 SEO、在台越南人行銷、活動企劃與工廠拍攝，以及貿易媒合等跨境合作。">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="/">首頁</a> / 服務項目</p>
+      <h1>服務項目</h1>
+      <p class="lead">依你進越南的階段挑選：還在評估、準備設立、已經在營運，或想擴大規模。清單上沒有的跨境需求，也歡迎直接來聊。</p>
+      <FlowTable />
+    </div>
+  </section>
+
+  <section class="sec-soft">
+    <div class="wrap">
+      {steps.map((st) => {
+        const list = services.filter((s) => s.step === st.key);
+        return list.length > 0 && (
+          <div style="margin-bottom:40px">
+            <div class="sec-head" style="margin-bottom:16px">
+              <div class="eyebrow">STEP {st.no}</div>
+              <h2>{st.title}</h2>
+              <p>{st.desc}</p>
+            </div>
+            <div class="grid grid-3">
+              {list.map((s) => (
+                <a class="card" href={servicePath(s.slug)}>
+                  <h3>{s.name}</h3>
+                  <p>{s.summary}</p>
+                  <p class="more link-arrow">看說明與公版價格</p>
+                </a>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+      <div class="grid grid-3">
+        <a class="card card-dash" href={contactPath}>
+          <div class="ic"><Icon name="more" /></div>
+          <h3>其他跨境合作</h3>
+          <p>貿易媒合、代理引薦、商務對接⋯清單上沒有的也歡迎來聊。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaEnd />
+</Base>

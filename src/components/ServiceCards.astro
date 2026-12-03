@@ -1,0 +1,23 @@
+---
+// 服務卡（3 欄），最後一張固定是「其他跨境合作」——Andy：清單外的合作也要留開口，不寫服務總數
+import Icon from './Icon.astro';
+import { services, servicePath } from '../data/services';
+import { contactPath } from '../data/site';
+interface Props { exclude?: string }
+const { exclude } = Astro.props;
+const list = services.filter((s) => s.slug !== exclude);
+---
+<div class="grid grid-3">
+  {list.map((s) => (
+    <a class="card" href={servicePath(s.slug)}>
+      <div class="ic"><Icon name={s.icon} /></div>
+      <h3>{s.name}</h3>
+      <p>{s.summary}</p>
+    </a>
+  ))}
+  <a class="card card-dash" href={contactPath}>
+    <div class="ic"><Icon name="more" /></div>
+    <h3>其他跨境合作</h3>
+    <p>貿易媒合、代理引薦、商務對接⋯清單上沒有的也歡迎來聊。</p>
+  </a>
+</div>

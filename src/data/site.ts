@@ -1,0 +1,24 @@
+export const site = {
+  name: 'VnSpeedUp',
+  fullName: 'VnSpeedUp越南跨境加速器',
+  url: 'https://vnspeedup.com',
+  email: 'service@vnspeedup.com',
+  contact: 'Andy 吳皇慶',
+  line: 'https://lin.ee/aIiqH9H',
+  facebook: 'https://www.facebook.com/vnspeedup/',
+  ga: 'G-V04V1NNWRR', // Andy 自己的 GA4 串流（2026-10-15 確認）
+  fillout: 'tg7ueueSvous', // 合作諮詢表單（只做中文，2026-09-30 上線）
+  since: 2018, // Notion 服務總覽：2018 年落地越南
+  tagline: '台越雙據點｜越南落地、行銷、貿易與在地營運',
+  description:
+    'VnSpeedUp越南跨境加速器是台越雙據點的跨境團隊，2018 年起在越南落地，協助台灣企業完成越南市場考察、公司設立、品牌營運、供應鏈與活動執行。',
+};
+
+export const nav = [
+  { href: '/solutions/', label: '服務項目' },
+  { href: '/marketing-information/', label: '越南市場文章' },
+  { href: '/about-us/', label: '關於我們' },
+  { href: '/qa/', label: '常見問答' },
+];
+
+export const contactPath = '/聯絡我們/';

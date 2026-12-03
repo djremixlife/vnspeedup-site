@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="合作諮詢" description="填寫 VnSpeedUp越南跨境加速器合作諮詢表，簡單說明產業與需求，我們一到兩個工作天內回覆。">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="/">首頁</a> / 合作諮詢</p>
+      <h1>合作諮詢</h1>
+      <p class="lead">簡單說明你的產業與需求，我們一到兩個工作天內回覆。也可以直接寫信到 <a class="link-arrow" href={`mailto:${site.email}`}>{site.email}</a>。</p>
+    </div>
+  </section>
+  <section class="sec-mist">
+    <div class="narrow">
+      <div class="form-wrap">
+        <div style="width:100%;height:600px" data-fillout-id={site.fillout} data-fillout-embed-type="standard" data-fillout-inherit-parameters data-fillout-dynamic-resize></div>
+        <script is:inline src="https://server.fillout.com/embed/v1/" async></script>
+        <noscript><p>表單需要開啟 JavaScript，或直接寫信到 <a href={`mailto:${site.email}`}>{site.email}</a>。</p></noscript>
+      </div>
+    </div>
+  </section>
+</Base>
