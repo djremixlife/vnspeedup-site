@@ -15,9 +15,9 @@ export const site = {
 };
 
 export const nav = [
+  { href: '/about-us/', label: '關於我們' },
   { href: '/solutions/', label: '服務項目' },
   { href: '/marketing-information/', label: '越南市場文章' },
-  { href: '/about-us/', label: '關於我們' },
   { href: '/qa/', label: '常見問答' },
 ];
 

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import FlowTable from '../components/FlowTable.astro';
-import ServiceCards from '../components/ServiceCards.astro';
+import PostCard from '../components/PostCard.astro';
 import CtaEnd from '../components/CtaEnd.astro';
 import Icon from '../components/Icon.astro';
 import { site, contactPath } from '../data/site';
@@ -15,7 +15,7 @@ const reasons = [
   { t: `${site.since} 年起落地越南`, d: '台越雙據點，從在地行銷到商務執行，知道越南客人為什麼買單。' },
   { t: '越南籍成員，母語視角', d: '內容與客服由越南籍成員以母語製作，不是文字直譯。' },
   { t: '合作前先評估', d: '先看產品切角與導入可行性，不適合就直說。' },
-  { t: '公版價格公開', d: '各服務頁都寫了參考價格，實際費用了解需求後報價。' },
+  { t: '價格先講清楚', d: '各服務頁標示參考起價，正式合作以報價單寫明範圍與費用。' },
 ];
 ---
 <Base title={`${site.fullName}｜台灣企業進越南，從考察到落地`} noSuffix>
@@ -41,16 +41,6 @@ const reasons = [
   <section class="sec-soft">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow">服務項目</div>
-        <h2>需要哪一段，就從哪一段開始</h2>
-      </div>
-      <ServiceCards />
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="sec-head">
         <div class="eyebrow">為什麼找 VnSpeedUp</div>
         <h2>在越南做過，才知道哪裡會卡</h2>
       </div>
@@ -66,19 +56,14 @@ const reasons = [
     </div>
   </section>
 
-  <section class="sec-mist">
+  <section>
     <div class="wrap">
       <div class="sec-head" style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap">
         <div><div class="eyebrow">越南市場文章</div><h2>進越南前，先看這幾篇</h2></div>
         <a class="link-arrow" href="/marketing-information/">全部文章 <Icon name="arrow" size={16} /></a>
       </div>
-      <div class="post-list">
-        {posts.map((p) => (
-          <a class="post-item" href={`/${p.id}/`}>
-            {p.data.image ? <img src={p.data.image} alt="" loading="lazy" width="200" height="120" /> : <div></div>}
-            <div><h3>{p.data.title}</h3><p>{p.data.description}</p></div>
-          </a>
-        ))}
+      <div class="post-grid">
+        {posts.map((p) => <PostCard post={p} />)}
       </div>
     </div>
   </section>

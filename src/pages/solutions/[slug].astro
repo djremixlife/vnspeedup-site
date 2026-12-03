@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CtaEnd from '../../components/CtaEnd.astro';
-import Icon from '../../components/Icon.astro';
 import { services, bySlug, servicePath, steps, type Service } from '../../data/services';
 import { site, contactPath } from '../../data/site';
 
@@ -27,15 +26,13 @@ const jsonLd = {
       <p class="breadcrumb"><a href="/">首頁</a> / <a href="/solutions/">服務項目</a> / {s.name}</p>
       <div class="eyebrow" style="margin-top:14px">STEP {step.no}｜{step.title}</div>
       <h1>{s.name}</h1>
-      <p class="lead">{s.tagline}</p>
+      <p class="lead">{s.position}</p>
     </div>
   </section>
 
   <section class="sec-mist">
     <div class="wrap svc-layout">
       <div class="svc-main">
-        <p class="position">{s.position}</p>
-
         {s.forWho && (
           <div>
             <h2>適合對象</h2>
@@ -51,26 +48,22 @@ const jsonLd = {
           </div>
         ))}
 
-        {s.prices && s.prices.map((t, i) => (
+        {s.table && (
           <div>
-            <h2>{t.title ?? (i === 0 ? '公版參考價格' : '其他費用')}</h2>
+            <h2>{s.table.title}</h2>
             <div class="tbl-wrap">
               <table class="tbl">
-                <thead><tr>{t.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+                <thead><tr>{s.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
                 <tbody>
-                  {t.rows.map((r) => (
-                    <tr>
-                      <th scope="row">{r[0]}</th>
-                      {r.slice(1).map((c) => <td class={/NT\$|USD|美金/.test(c) ? 'price' : undefined}>{c}</td>)}
-                    </tr>
+                  {s.table.rows.map((r) => (
+                    <tr><th scope="row">{r[0]}</th>{r.slice(1).map((c) => <td>{c}</td>)}</tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            {t.notes && <ul class="notes">{t.notes.map((n) => <li>{n}</li>)}</ul>}
+            {s.table.notes && <ul class="notes">{s.table.notes.map((n) => <li>{n}</li>)}</ul>}
           </div>
-        ))}
-        {s.prices && <p class="muted">以上為公版參考價格，實際費用依需求、產業與時程調整，正式報價以報價單為準。</p>}
+        )}
 
         {s.process && (
           <div>
@@ -82,10 +75,10 @@ const jsonLd = {
 
       <aside class="aside">
         <div class="card">
-          <h3>想了解這項服務？</h3>
-          <p>填合作諮詢表，簡單說明產業與需求，我們一到兩個工作天內回覆。</p>
-          <a class="btn btn-primary" href={contactPath}>合作諮詢</a>
-          <p class="muted" style="margin-top:12px">或寫信到 <a class="link-arrow" href={`mailto:${site.email}`}>{site.email}</a></p>
+          <p class="muted">參考起價</p>
+          <p class="from">{s.from}</p>
+          <p class="muted" style="margin-top:8px">實際費用依需求報價，以報價單為準。</p>
+          <a class="btn btn-primary" style="margin-top:16px" href={contactPath}>合作諮詢</a>
         </div>
         {related.length > 0 && (
           <div class="card">

@@ -34,7 +34,6 @@ const jsonLd = {
         <p class="breadcrumb"><a href="/">首頁</a> / <a href="/marketing-information/">越南市場文章</a></p>
         <h1 style="font-size:clamp(26px,3.6vw,38px)">{p.data.title}</h1>
         <p class="muted">發布於 {fmt(p.data.pubDate)}{p.data.updatedDate && `・更新於 ${fmt(p.data.updatedDate)}`}</p>
-        {p.data.categories.length > 0 && <p style="margin-top:10px">{p.data.categories.map((c) => <span class="tag" style="margin-right:6px">{c}</span>)}</p>}
       </div>
     </section>
     <section>

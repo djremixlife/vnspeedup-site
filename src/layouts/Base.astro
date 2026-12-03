@@ -107,7 +107,7 @@ const ldList = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) 
         <div>
           <p class="ftr-h">了解更多</p>
           <ul>
-            {nav.slice(1).map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            {nav.filter((n) => n.href !== '/solutions/').map((n) => <li><a href={n.href}>{n.label}</a></li>)}
             <li><a href="/vi/" lang="vi">Tiếng Việt</a></li>
           </ul>
         </div>

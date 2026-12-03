@@ -1,0 +1,14 @@
+---
+// 文章卡片：只放圖、標題、日期（Andy 12/3：列表不要拉太長）
+import type { CollectionEntry } from 'astro:content';
+interface Props { post: CollectionEntry<'blog'> }
+const { post } = Astro.props;
+const date = post.data.pubDate.toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Taipei' });
+---
+<a class="post-card" href={`/${post.id}/`}>
+  <div class="thumb">{post.data.image && <img src={post.data.image} alt="" loading="lazy" width="400" height="225" />}</div>
+  <div class="body">
+    <h3>{post.data.title}</h3>
+    <p class="muted">{date}</p>
+  </div>
+</a>

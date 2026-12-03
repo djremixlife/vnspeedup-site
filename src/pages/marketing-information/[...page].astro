@@ -1,0 +1,44 @@
+---
+// 文章列表：一頁 12 篇，第 1 頁＝/marketing-information/，之後 /marketing-information/2/
+import Base from '../../layouts/Base.astro';
+import CtaEnd from '../../components/CtaEnd.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = (await getCollection('blog', (p) => !p.data.draft))
+    .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+  return paginate(posts, { pageSize: 12 });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const pages = Array.from({ length: page.lastPage }, (_, i) => i + 1);
+const href = (n: number) => (n === 1 ? '/marketing-information/' : `/marketing-information/${n}/`);
+---
+<Base title={page.currentPage === 1 ? '越南市場文章' : `越南市場文章（第 ${page.currentPage} 頁）`} description="越南市場、電商、行銷與經商環境相關文章，給準備進入越南的台灣企業參考。">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="/">首頁</a> / 越南市場文章</p>
+      <h1>越南市場文章</h1>
+      <p class="lead">越南市場、電商、行銷與經商環境的整理。部分文章寫於較早年份，數據與法規以最新公告為準。</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="post-grid">
+        {page.data.map((p) => <PostCard post={p} />)}
+      </div>
+      {page.lastPage > 1 && (
+        <nav class="pager" aria-label="文章分頁">
+          {page.url.prev && <a href={href(page.currentPage - 1)}>上一頁</a>}
+          {pages.map((n) => n === page.currentPage
+            ? <span aria-current="page">{n}</span>
+            : <a href={href(n)}>{n}</a>)}
+          {page.url.next && <a href={href(page.currentPage + 1)}>下一頁</a>}
+        </nav>
+      )}
+    </div>
+  </section>
+  <CtaEnd />
+</Base>
