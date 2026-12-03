@@ -84,7 +84,7 @@ const ldList = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) 
             <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
           ))}
           <a class="lang" href="/vi/" lang="vi" aria-current={path.startsWith('/vi/') ? 'page' : undefined}>Tiếng Việt</a>
-          <a href={contactPath} class="btn btn-primary nav-cta">合作諮詢</a>
+          <a href={contactPath} class="btn btn-primary nav-cta">聯絡我們</a>
         </nav>
       </div>
     </header>
@@ -95,7 +95,6 @@ const ldList = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) 
       <div class="wrap ftr-grid">
         <div>
           <img src="/images/logo.png" alt={site.fullName} width="180" height="27" class="ftr-logo" />
-          <p class="ftr-tag">{site.tagline}<br />{site.since} 年起落地越南</p>
         </div>
         <div>
           <p class="ftr-h">服務項目</p>
@@ -115,7 +114,7 @@ const ldList = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) 
           <p class="ftr-h">聯絡</p>
           <ul>
             <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-            <li><a href={contactPath}>填寫合作諮詢表</a></li>
+            <li><a href={contactPath}>聯絡表單</a></li>
             <li><a href={site.line} rel="noopener" target="_blank">官方 LINE</a>・<a href={site.facebook} rel="noopener" target="_blank">Facebook</a></li>
           </ul>
         </div>

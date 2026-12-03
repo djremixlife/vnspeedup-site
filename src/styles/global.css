@@ -200,7 +200,6 @@ section:not(.sec-soft):not(.sec-mist) .card { border-color: var(--line); }
 .ftr { background: var(--blue-mist); border-top: 1px solid var(--blue-line); padding: 56px 0 28px; font-size: 15px; }
 .ftr-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.2fr; gap: 32px; }
 .ftr-logo { height: 26px; width: auto; }
-.ftr-tag { color: var(--body); margin-top: 14px; font-size: 14.5px; }
 .ftr-h { font-weight: 700; color: var(--head); margin-bottom: 10px; }
 .ftr ul { list-style: none; display: grid; gap: 6px; color: var(--body); }
 .ftr a:hover { color: var(--blue-ink); }

@@ -12,7 +12,7 @@ const posts = (await getCollection('blog', (p) => !p.data.draft))
   .slice(0, 3);
 
 const reasons = [
-  { t: `${site.since} 年起落地越南`, d: '台越雙據點，從在地行銷到商務執行，知道越南客人為什麼買單。' },
+  { t: `${site.since} 年起落地越南`, d: '從在地行銷到商務執行，熟悉越南市場與消費習慣。' },
   { t: '越南籍成員，母語視角', d: '內容與客服由越南籍成員以母語製作，不是文字直譯。' },
   { t: '合作前先評估', d: '先看產品切角與導入可行性，不適合就直說。' },
   { t: '價格先講清楚', d: '各服務頁標示參考起價，正式合作以報價單寫明範圍與費用。' },
@@ -29,7 +29,7 @@ const reasons = [
         <div class="side">
           <p>從考察、設立公司、營運到供應鏈與貿易，台灣企業進越南會遇到的事，台越兩地的團隊幫你一步步接起來。</p>
           <div class="btn-row">
-            <a class="btn btn-primary" href={contactPath}>合作諮詢 <Icon name="arrow" size={18} /></a>
+            <a class="btn btn-primary" href={contactPath}>聯絡我們 <Icon name="arrow" size={18} /></a>
             <a class="btn btn-ghost" href="/solutions/">看服務項目</a>
           </div>
         </div>
@@ -41,8 +41,7 @@ const reasons = [
   <section class="sec-soft">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow">為什麼找 VnSpeedUp</div>
-        <h2>在越南做過，才知道哪裡會卡</h2>
+        <h2>為什麼找 VnSpeedUp</h2>
       </div>
       <div class="grid grid-2">
         {reasons.map((r) => (
@@ -59,7 +58,7 @@ const reasons = [
   <section>
     <div class="wrap">
       <div class="sec-head" style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap">
-        <div><div class="eyebrow">越南市場文章</div><h2>進越南前，先看這幾篇</h2></div>
+        <h2>越南市場文章</h2>
         <a class="link-arrow" href="/marketing-information/">全部文章 <Icon name="arrow" size={16} /></a>
       </div>
       <div class="post-grid">

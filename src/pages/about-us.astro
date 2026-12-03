@@ -4,9 +4,8 @@ import CtaEnd from '../components/CtaEnd.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 
-const years = new Date().getFullYear() - site.since;
 const points = [
-  { icon: 'globe', t: '台越雙據點', d: '台灣端負責對接，越南端負責在地執行，中文、英文、越南文都能溝通。' },
+  { icon: 'globe', t: '台越雙據點', d: '台灣端負責對接，越南端負責在地執行。' },
   { icon: 'chat', t: '越南籍成員', d: '越文內容、客服與社群由越南籍成員以母語製作，貼近越南人的語感與習慣。' },
   { icon: 'search', t: '先評估再合作', d: '先看你的產品切角、預算與時程是否適合越南市場，不適合就直說。' },
   { icon: 'check', t: '價格與範圍講清楚', d: '各服務頁標示參考起價，正式合作以報價單寫明範圍與費用。' },
@@ -17,13 +16,13 @@ const points = [
     <div class="wrap">
       <p class="breadcrumb"><a href="/">首頁</a> / 關於我們</p>
       <h1>關於 VnSpeedUp</h1>
-      <p class="lead">{site.since} 年落地越南，{years} 年越南市場經驗。我們陪台灣企業把「想去越南」變成「在越南做得起來」。</p>
+      <p class="lead">{site.since} 年落地越南，協助台灣企業從市場考察、公司設立到在地營運與貿易。</p>
     </div>
   </section>
 
   <section>
     <div class="narrow prose">
-      <h2>我們在做什麼</h2>
+      <h2>服務內容</h2>
       <p>台灣企業進越南，常常卡在幾件事：不知道市場適不適合、公司要怎麼設、找不到可靠的在地夥伴、越文內容做不出越南人的感覺。VnSpeedUp 把這些環節接起來，從市場考察、公司設立與法務、品牌營運、越文網站與 SEO，到供應鏈、進出口與貿易合作，依你走到的階段提供協助。</p>
       <p>清單上沒有的跨境需求，也歡迎直接來談，我們會評估自己或合作夥伴能不能接。</p>
     </div>
@@ -31,7 +30,7 @@ const points = [
 
   <section class="sec-soft">
     <div class="wrap">
-      <div class="sec-head"><div class="eyebrow">合作方式</div><h2>我們怎麼做事</h2></div>
+      <div class="sec-head"><h2>合作方式</h2></div>
       <div class="grid grid-2">
         {points.map((p) => (
           <div class="card">
@@ -46,8 +45,9 @@ const points = [
 
   <section>
     <div class="narrow">
-      <div class="sec-head"><div class="eyebrow">聯絡窗口</div><h2>{site.contact}</h2></div>
+      <div class="sec-head"><h2>聯絡窗口</h2></div>
       <ul class="check">
+        <li>窗口：{site.contact}</li>
         <li>Email：<a class="link-arrow" href={`mailto:${site.email}`}>{site.email}</a></li>
         <li>LINE 官方帳號：<a class="link-arrow" href={site.line} target="_blank" rel="noopener">加入好友</a></li>
         <li>Facebook：<a class="link-arrow" href={site.facebook} target="_blank" rel="noopener">VnSpeedUp 粉絲專頁</a></li>

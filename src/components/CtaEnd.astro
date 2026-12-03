@@ -1,13 +1,13 @@
 ---
 import { contactPath } from '../data/site';
 interface Props { title?: string; text?: string }
-const { title = '想先聊聊你的越南計畫？', text = '填一份合作諮詢表，我們一到兩個工作天內回覆。' } = Astro.props;
+const { title = '有越南方面的需求？', text = '寄來產業與需求說明，我們看過資料後回覆適合的做法與費用區間。' } = Astro.props;
 ---
 <section class="cta-end">
   <div class="wrap">
     <div class="cta-box">
       <div><h2>{title}</h2><p>{text}</p></div>
-      <a class="btn btn-primary" href={contactPath}>合作諮詢</a>
+      <a class="btn btn-primary" href={contactPath}>聯絡我們</a>
     </div>
   </div>
 </section>
