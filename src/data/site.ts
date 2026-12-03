@@ -8,9 +8,9 @@ export const site = {
   facebook: 'https://www.facebook.com/vnspeedup/',
   ga: 'G-V04V1NNWRR', // Andy 自己的 GA4 串流（2026-10-15 確認）
   fillout: 'tg7ueueSvous', // 合作諮詢表單（只做中文，2026-09-30 上線）
-  since: 2018, // Notion 服務總覽：2018 年落地越南
+  since: 2019, // Andy 12/3 定：成立於 2019 年（舊官網關於我們也寫 2019）
   description:
-    'VnSpeedUp越南跨境加速器是台越雙據點的跨境團隊，2018 年起在越南落地，協助台灣企業完成越南市場考察、公司設立、品牌營運、供應鏈與活動執行。',
+    'VnSpeedUp越南跨境加速器是台越雙據點的跨境團隊，2019 年成立，協助台灣企業完成越南市場考察、公司設立、品牌營運、供應鏈與活動執行。',
 };
 
 export const nav = [

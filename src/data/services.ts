@@ -192,7 +192,7 @@ export const servicePath = (slug: string) => `/solutions/${slug}/`;
 
 // 流程表上「不是獨立服務頁」的標籤（Andy：不要畫地自限，清單外的合作也要留開口）
 export const extraTags: Record<Step, { label: string; href: string }[]> = {
-  assess: [{ label: '越南市場文章', href: '/marketing-information/' }],
+  assess: [],
   setup: [],
   operate: [],
   scale: [

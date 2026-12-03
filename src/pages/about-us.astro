@@ -4,41 +4,24 @@ import CtaEnd from '../components/CtaEnd.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 
-const points = [
-  { icon: 'chat', t: '越南籍成員', d: '越文內容、客服與社群由越南籍成員以母語製作，貼近越南人的語感與習慣。' },
-  { icon: 'search', t: '先評估再合作', d: '先看你的產品切角、預算與時程是否適合越南市場，不適合就直說。' },
-  { icon: 'check', t: '價格與範圍講清楚', d: '各服務頁標示參考起價，正式合作以報價單寫明範圍與費用。' },
-];
 ---
-<Base title="關於我們" description={`VnSpeedUp越南跨境加速器自 ${site.since} 年落地越南，台越雙據點，協助台灣企業從市場考察、公司設立到品牌營運與供應鏈，一步步進入越南市場。`}>
+<Base title="關於我們" description={`VnSpeedUp越南跨境加速器成立於 ${site.since} 年，從跨境電商起步，延伸到越南活動、工廠影片與商務落地；台灣與越南胡志明都有團隊。`}>
   <section class="page-hero">
     <div class="wrap">
       <p class="breadcrumb"><a href="/">首頁</a> / 關於我們</p>
-      <h1>關於 VnSpeedUp</h1>
-      <p class="lead">{site.since} 年落地越南，協助台灣企業從市場考察、公司設立到在地營運與貿易。</p>
+      <h1>關於 <span>VnSpeedUp</span></h1>
+      <p class="lead">{site.since} 年成立，台灣與越南胡志明都有團隊，協助台灣企業進入越南市場。</p>
     </div>
   </section>
 
   <section>
     <div class="narrow prose">
-      <h2>服務內容</h2>
-      <p>台灣企業進越南，常常卡在幾件事：不知道市場適不適合、公司要怎麼設、找不到可靠的在地夥伴、越文內容做不出越南人的感覺。VnSpeedUp 把這些環節接起來，從市場考察、公司設立與法務、品牌營運、越文網站與 SEO，到供應鏈、進出口與貿易合作，依你走到的階段提供協助。</p>
-      <p>清單上沒有的跨境需求，也歡迎直接來談，我們會評估自己或合作夥伴能不能接。</p>
-    </div>
-  </section>
-
-  <section class="sec-soft">
-    <div class="wrap">
-      <div class="sec-head"><h2>合作方式</h2></div>
-      <div class="grid grid-3">
-        {points.map((p) => (
-          <div class="card">
-            <div class="ic"><Icon name={p.icon} /></div>
-            <h3>{p.t}</h3>
-            <p>{p.d}</p>
-          </div>
-        ))}
-      </div>
+      <h2>我們的經歷</h2>
+      <p>VnSpeedUp 成立於 {site.since} 年，最早從跨境電商起步：把台灣品牌帶進越南販售，翻譯、金流物流、電商平台上架、行銷到客服都自己來，合作過美妝保養、運動服飾、保健食品與生活用品等品牌。</p>
+      <p>團隊成員在越南開過實體店、經營過電商通路，也做過行銷與 YouTube 內容。成功和失敗的經驗都有，所以合作前會先講清楚哪些做法在越南行得通、哪些要避開。</p>
+      <p>後來合作從線上延伸到線下：在胡志明、河內為台灣上市化工集團舉辦經銷商大會，負責越南台灣商會中秋台灣夜市美食節的舞台節目與現場執行，也替越南的咖啡工廠、精密加工廠和金屬包裝廠拍攝介紹影片。</p>
+      <p>現在台灣與越南兩地都有成員，越南籍成員負責越文內容、客服與在地溝通。從市場考察、公司設立、品牌營運到供應鏈與貿易，依需求提供協助；服務項目以外的需求也可以來信，做得到的我們會直接說明怎麼做。</p>
+      <p><a class="link-arrow" href="/cases/">看合作案例 <Icon name="arrow" size={16} /></a></p>
     </div>
   </section>
 
