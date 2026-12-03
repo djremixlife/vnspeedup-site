@@ -5,7 +5,6 @@ import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 
 const points = [
-  { icon: 'globe', t: '台越雙據點', d: '台灣端負責對接，越南端負責在地執行。' },
   { icon: 'chat', t: '越南籍成員', d: '越文內容、客服與社群由越南籍成員以母語製作，貼近越南人的語感與習慣。' },
   { icon: 'search', t: '先評估再合作', d: '先看你的產品切角、預算與時程是否適合越南市場，不適合就直說。' },
   { icon: 'check', t: '價格與範圍講清楚', d: '各服務頁標示參考起價，正式合作以報價單寫明範圍與費用。' },
@@ -31,7 +30,7 @@ const points = [
   <section class="sec-soft">
     <div class="wrap">
       <div class="sec-head"><h2>合作方式</h2></div>
-      <div class="grid grid-2">
+      <div class="grid grid-3">
         {points.map((p) => (
           <div class="card">
             <div class="ic"><Icon name={p.icon} /></div>
