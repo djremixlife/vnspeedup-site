@@ -1,11 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import CaseCard from '../components/CaseCard.astro';
-import TextCases from '../components/TextCases.astro';
 import CtaEnd from '../components/CtaEnd.astro';
-import { photoCases, textCases } from '../data/cases';
+import { photoCases, caseTypes } from '../data/cases';
 ---
-<Base title="合作案例" description="VnSpeedUp越南跨境加速器的合作案例：在越南舉辦的企業活動、越南工廠與展會影片拍攝，以及台灣品牌的越南跨境電商。">
+<Base title="合作案例" description="VnSpeedUp越南跨境加速器的合作案例：越南企業活動與商會活動、越南網紅與網路行銷、越南工廠與展會影片拍攝。">
   <section class="page-hero">
     <div class="wrap">
       <p class="breadcrumb"><a href="/">首頁</a> / 合作案例</p>
@@ -13,19 +12,14 @@ import { photoCases, textCases } from '../data/cases';
     </div>
   </section>
 
-  <section class="sec-soft">
-    <div class="wrap">
-      <div class="sec-head"><h2>活動與影像拍攝</h2></div>
-      <div class="case-grid">{photoCases.map((c) => <CaseCard c={c} />)}</div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="sec-head"><h2>品牌與電商</h2></div>
-      <TextCases list={textCases} />
-    </div>
-  </section>
+  {caseTypes.map((t, i) => (
+    <section class={i % 2 === 0 ? 'sec-soft' : ''}>
+      <div class="wrap">
+        <div class="sec-head"><h2>{t}</h2></div>
+        <div class="case-grid">{photoCases.filter((c) => c.type === t).map((c) => <CaseCard c={c} />)}</div>
+      </div>
+    </section>
+  ))}
 
   <CtaEnd />
 </Base>

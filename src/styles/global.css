@@ -273,13 +273,6 @@ section:not(.sec-soft):not(.sec-mist) .card { border-color: var(--line); }
 @media (max-width: 900px) { .case-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .case-grid { grid-template-columns: 1fr; } }
 
-.text-cases { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
-.text-cases h3 { font-size: 17px; margin-bottom: 12px; }
-.text-cases ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 20px; }
-.text-cases li { font-size: 15px; color: var(--body); padding-left: 14px; position: relative; }
-.text-cases li::before { content: ''; position: absolute; left: 0; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
-@media (max-width: 700px) { .text-cases ul { grid-template-columns: 1fr 1fr; } }
-
 /* 服務卡照片 */
 .svc-card { padding: 0; overflow: hidden; }
 .svc-card .svc-img { aspect-ratio: 16 / 10; background: var(--blue-soft); overflow: hidden; }

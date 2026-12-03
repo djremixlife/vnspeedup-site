@@ -2,8 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import CtaEnd from '../../components/CtaEnd.astro';
 import CaseCard from '../../components/CaseCard.astro';
-import { casesFor, textCasesFor } from '../../data/cases';
-import TextCases from '../../components/TextCases.astro';
+import { casesFor } from '../../data/cases';
 import { services, bySlug, servicePath, steps, type Service } from '../../data/services';
 import { site, contactPath } from '../../data/site';
 
@@ -13,7 +12,6 @@ export function getStaticPaths() {
 const { s } = Astro.props as { s: Service };
 const step = steps.find((x) => x.key === s.step)!;
 const caseList = casesFor(s.slug).slice(0, 3);
-const textList = textCasesFor(s.slug);
 const related = s.related.map((r) => bySlug[r]).filter(Boolean);
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -98,15 +96,14 @@ const jsonLd = {
     </div>
   </section>
 
-  {(caseList.length > 0 || textList.length > 0) && (
+  {caseList.length > 0 && (
     <section>
       <div class="wrap">
         <div class="sec-head" style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap">
           <h2>相關案例</h2>
           <a class="link-arrow" href="/cases/">全部案例</a>
         </div>
-        {caseList.length > 0 && <div class="case-grid">{caseList.map((c) => <CaseCard c={c} />)}</div>}
-        {textList.length > 0 && <TextCases list={textList} />}
+        <div class="case-grid">{caseList.map((c) => <CaseCard c={c} />)}</div>
       </div>
     </section>
   )}
