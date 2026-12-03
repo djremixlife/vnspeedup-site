@@ -4,25 +4,23 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import { site } from '../../data/site';
 
-const services = [
-  { icon: 'search', t: 'Khảo sát thị trường Việt Nam', d: 'Đồng hành cùng doanh nghiệp Đài Loan đi khảo sát thực tế, gặp gỡ đối tác và nhà cung cấp.' },
-  { icon: 'building', t: 'Thành lập công ty & pháp lý', d: 'Tư vấn hình thức thành lập công ty, giấy phép, kế toán và văn phòng tại Việt Nam.' },
-  { icon: 'trend', t: 'Vận hành thương hiệu', d: 'Mạng xã hội, sàn thương mại điện tử và nội dung tiếng Việt do người Việt thực hiện.' },
-  { icon: 'globe', t: 'Website tiếng Việt & SEO', d: 'Xây dựng website tiếng Việt để khách hàng Việt Nam tìm thấy doanh nghiệp.' },
-  { icon: 'box', t: 'Chuỗi cung ứng & xuất nhập khẩu', d: 'Tìm nhà máy, gia công, thu mua và kết nối thương mại giữa Đài Loan và Việt Nam.' },
-  { icon: 'star', t: 'Sự kiện, chụp ảnh sản phẩm & nhà máy', d: 'Tổ chức sự kiện, chụp ảnh và quay phim sản phẩm, nhà máy tại Việt Nam.' },
+// Andy 12/3：舊版像在叫越南人找我們學做越南生意 → 改成寫給越南合作夥伴（經銷代理、工廠、在地服務商）
+const partners = [
+  { icon: 'box', t: 'Nhà phân phối & đại lý', d: 'Muốn nhập khẩu hoặc phân phối sản phẩm của doanh nghiệp Đài Loan tại Việt Nam.' },
+  { icon: 'building', t: 'Nhà máy & nhà cung cấp', d: 'Có năng lực gia công, sản xuất OEM/ODM và muốn nhận đơn hàng từ khách hàng Đài Loan.' },
+  { icon: 'star', t: 'Đơn vị dịch vụ', d: 'Tổ chức sự kiện, địa điểm, quay phim chụp ảnh, KOL/KOC, dịch thuật, kế toán và pháp lý.' },
 ];
----
-<Base lang="vi" title="Giới thiệu bằng tiếng Việt" description={`VnSpeedUp hỗ trợ doanh nghiệp Đài Loan gia nhập thị trường Việt Nam từ năm ${site.since}: khảo sát thị trường, thành lập công ty, vận hành thương hiệu, chuỗi cung ứng và hợp tác thương mại.`}>
+------
+<Base lang="vi" title="Giới thiệu bằng tiếng Việt" description={`VnSpeedUp thành lập năm ${site.since}, hỗ trợ doanh nghiệp Đài Loan vào thị trường Việt Nam và tìm kiếm đối tác Việt Nam: nhà phân phối, nhà máy và đơn vị dịch vụ.`}>
   <section class="hero hero-plain">
     <div class="wrap">
       <div class="hero-top">
         <div>
           <div class="eyebrow">VnSpeedUp</div>
-          <h1>Cầu nối doanh nghiệp <br /><span>Đài Loan – Việt Nam.</span></h1>
+          <h1>Cầu nối doanh nghiệp<br /><span>Đài Loan – Việt Nam</span></h1>
         </div>
         <div class="side">
-          <p>Từ năm {site.since}, VnSpeedUp có mặt tại Việt Nam và Đài Loan, đồng hành cùng doanh nghiệp Đài Loan từ khảo sát thị trường, thành lập công ty đến vận hành và hợp tác thương mại tại Việt Nam.</p>
+          <p>VnSpeedUp thành lập năm {site.since}, có thành viên tại Đài Loan và TP. Hồ Chí Minh, hỗ trợ doanh nghiệp Đài Loan vào thị trường Việt Nam. Chúng tôi luôn tìm kiếm đối tác Việt Nam để cùng thực hiện các dự án.</p>
           <div class="btn-row">
             <a class="btn btn-primary" href={`mailto:${site.email}`}><Icon name="mail" size={18} /> Liên hệ qua Email</a>
           </div>
@@ -33,9 +31,9 @@ const services = [
 
   <section class="sec-soft">
     <div class="wrap">
-      <div class="sec-head"><h2>Dịch vụ</h2></div>
-      <div class="grid grid-3">
-        {services.map((s) => (
+      <div class="sec-head"><h2>Đối tác chúng tôi đang tìm</h2></div>
+      <div class="grid grid-2">
+        {partners.map((s) => (
           <div class="card">
             <div class="ic"><Icon name={s.icon} /></div>
             <h3>{s.t}</h3>
@@ -45,7 +43,7 @@ const services = [
         <div class="card card-dash">
           <div class="ic"><Icon name="more" /></div>
           <h3>Hợp tác khác</h3>
-          <p>Các nhu cầu hợp tác xuyên biên giới khác, hãy gửi email cho chúng tôi.</p>
+          <p>Doanh nghiệp Việt Nam muốn hợp tác với Đài Loan theo hình thức khác, hãy gửi email cho chúng tôi.</p>
         </div>
       </div>
     </div>
@@ -55,8 +53,8 @@ const services = [
     <div class="wrap">
       <div class="cta-box">
         <div>
-          <h2>Bạn là đối tác hoặc doanh nghiệp tại Việt Nam?</h2>
-          <p>Hãy gửi email giới thiệu ngắn về công ty và nhu cầu hợp tác, chúng tôi sẽ phản hồi trong 1–2 ngày làm việc.</p>
+          <h2>Muốn trở thành đối tác của VnSpeedUp?</h2>
+          <p>Hãy gửi email giới thiệu ngắn về công ty, sản phẩm hoặc dịch vụ của bạn. Chúng tôi sẽ liên hệ lại khi có dự án phù hợp.</p>
         </div>
         <a class="btn btn-primary" href={`mailto:${site.email}`}>{site.email}</a>
       </div>
