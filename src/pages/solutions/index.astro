@@ -27,7 +27,8 @@ import { steps, services, servicePath } from '../../data/services';
             </div>
             <div class="grid grid-3">
               {list.map((s) => (
-                <a class="card" href={servicePath(s.slug)}>
+                <a class="card svc-card" href={servicePath(s.slug)}>
+                  <div class="svc-img"><img src={`/images/services/${s.slug}.jpg`} alt="" loading="lazy" decoding="async" /></div>
                   <h3>{s.name}</h3>
                   <p>{s.summary}</p>
                   <p class="more link-arrow">看服務內容</p>

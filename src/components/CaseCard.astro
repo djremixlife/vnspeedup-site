@@ -1,11 +1,11 @@
 ---
-import type { Case } from '../data/cases';
-interface Props { c: Case }
+import type { PhotoCase } from '../data/cases';
+interface Props { c: PhotoCase }
 const { c } = Astro.props;
 ---
 <figure class="case-card">
-  <div class={c.contain ? 'case-img contain' : 'case-img'}>
-    <img src={`/images/cases/${c.img}.jpg`} alt={`${c.name}：${c.desc}`} loading="lazy" decoding="async" style={c.portrait ? 'object-position:center 20%' : undefined} />
+  <div class="case-img">
+    <img src={`/images/cases/${c.img}.jpg`} alt={`${c.name}：${c.desc}`} loading="lazy" decoding="async" />
   </div>
   <figcaption>
     <span class="case-tag">{c.type}</span>

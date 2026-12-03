@@ -5,7 +5,7 @@ import PostCard from '../components/PostCard.astro';
 import CtaEnd from '../components/CtaEnd.astro';
 import Icon from '../components/Icon.astro';
 import CaseCard from '../components/CaseCard.astro';
-import { featuredCases } from '../data/cases';
+import { photoCases } from '../data/cases';
 import { site, contactPath } from '../data/site';
 import { getCollection } from 'astro:content';
 
@@ -64,7 +64,7 @@ const reasons = [
         <a class="link-arrow" href="/cases/">全部案例 <Icon name="arrow" size={16} /></a>
       </div>
       <div class="case-grid">
-        {featuredCases.map((c) => <CaseCard c={c} />)}
+        {photoCases.slice(0, 3).map((c) => <CaseCard c={c} />)}
       </div>
     </div>
   </section>

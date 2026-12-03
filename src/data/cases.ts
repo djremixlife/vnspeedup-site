@@ -1,38 +1,34 @@
 // 合作案例：來源是 Notion「越南跨境案例資料庫」（Andy Wiki，collection 40dff529…）
-// 照片在 public/images/cases/。越南星城 online（遊戲網紅行銷）先不放：遊戲類偏灰色，等 Andy 決定。
-export type CaseType = '跨境電商' | '品牌行銷' | '活動展演';
-
-export interface Case {
+// Andy 12/3 定：①一律不具名（照 6/26「上市公司客戶當案例要低調」：不做 logo 牆、具名只放 Notion 名片）
+// ②以活動照為主，有客戶 logo 的廣告圖不放 ③跟 limainow 官網不能用同一張照片、不能像同一家公司
+//   → 品牌／網紅行銷類（樂天、診所、房產、遊戲）留給 limainow，這裡不放
+export interface PhotoCase {
   name: string;
-  type: CaseType;
+  type: string;
   desc: string;
   img: string;
-  /** 直式照片：裁切時對齊上方，避免切到臉 */
-  portrait?: boolean;
-  /** 橫幅圖：整張顯示不裁切（字才不會被切掉） */
-  contain?: boolean;
-  /** 出現在哪些服務頁 */
   services: string[];
 }
 
-export const caseTypes: CaseType[] = ['活動展演', '跨境電商', '品牌行銷'];
-
-export const cases: Case[] = [
-  { name: '台灣上市化工集團經銷商活動', type: '活動展演', desc: '企業經銷商活動企劃與執行，胡志明、河內兩地舉辦。', img: 'chemical-dealer-event', services: ['event-planning'] },
-  { name: '駐胡志明市台北經濟文化辦事處觀光處', type: '活動展演', desc: '台越觀光推廣交流晚宴。', img: 'taiwan-tourism-dinner', services: ['event-planning'] },
-  { name: '越南平陽省台灣商會', type: '活動展演', desc: '中秋台灣夜市美食節活動。', img: 'binh-duong-mid-autumn', services: ['event-planning'] },
-  { name: 'Mayskin 優若美', type: '跨境電商', desc: '醫療美容產品越南跨境電商。', img: 'mayskin', portrait: true, services: ['brand-operation'] },
-  { name: 'Mollifix 瑪莉菲絲', type: '跨境電商', desc: '瑜伽服飾品牌越南跨境電商。', img: 'mollifix', services: ['brand-operation'] },
-  { name: 'Mouri 美體品牌', type: '跨境電商', desc: '自有品牌越南電商。', img: 'mouri', services: ['brand-operation'] },
-  { name: 'DV 笛絲薇夢（麗彤生醫）', type: '跨境電商', desc: '生醫美容保健保養品越南跨境電商。', img: 'deesse-vivante', contain: true, services: ['brand-operation'] },
-  { name: 'Cofit 健康保健品牌', type: '跨境電商', desc: '保健品牌越南跨境電商。', img: 'cofit', contain: true, services: ['brand-operation'] },
-  { name: 'Takeway 黑隼機車周邊', type: '跨境電商', desc: '機車用品品牌越南跨境電商。', img: 'takeway', services: ['brand-operation'] },
-  { name: 'Rakuten 越南日本樂天', type: '品牌行銷', desc: '購物 App 越南網紅行銷。', img: 'rakuten', portrait: true, services: ['brand-operation'] },
-  { name: 'Yoya 優雅連鎖復健科診所', type: '品牌行銷', desc: '越南連鎖診所網路行銷。', img: 'yoya', services: ['brand-operation'] },
-  { name: 'Dwell 首望越南房地產', type: '品牌行銷', desc: '越南房產公司網路推廣。', img: 'dwell', contain: true, services: ['brand-operation'] },
+/** 有照片的案例：活動現場照＋我們拍的工廠／展會影片截圖（Drive「05_越南現在業務／越南影像拍攝作品」）
+ *  平陽商會中秋、觀光處晚宴這兩個活動 limainow 官網已經在用，這裡不放 */
+export const photoCases: PhotoCase[] = [
+  { name: '台灣上市化工集團', type: '活動展演', desc: '經銷商大會企劃與執行，胡志明、河內兩地舉辦。', img: 'chemical-dealer-event', services: ['event-planning'] },
+  { name: '越南咖啡工廠', type: '影像拍攝', desc: '原料、製程到出貨的工廠介紹影片，含空拍。', img: 'film-coffee-factory', services: ['factory-photography'] },
+  { name: '越南精密加工工廠', type: '影像拍攝', desc: '縫紉機零件加工廠的設備與製程介紹影片。', img: 'film-precision-machining', services: ['factory-photography'] },
+  { name: '越南金屬包裝工廠', type: '影像拍攝', desc: '自動化產線製造流程影片，含空拍。', img: 'film-metal-packaging', services: ['factory-photography'] },
+  { name: '越南咖啡設備展', type: '影像拍攝', desc: '展會現場與沖煮示範的紀錄影片。', img: 'film-coffee-expo', services: ['factory-photography'] },
+  { name: '餐飲品牌活動', type: '影像拍攝', desc: '試吃與抽獎活動的現場紀錄影片。', img: 'film-dining-event', services: ['factory-photography'] },
 ];
 
-/** 首頁放的 6 個：先放真實活動照，再放品牌 */
-export const featuredCases = [0, 1, 2, 3, 10, 4].map((i) => cases[i]);
+/** 沒有照片、只列文字的案例（不具名） */
+export const textCases: { type: string; service: string; items: string[] }[] = [
+  {
+    type: '越南跨境電商',
+    service: 'brand-operation',
+    items: ['台灣醫美保養品牌', '台灣瑜伽服飾品牌', '台灣美體用品品牌', '台灣生醫保養品牌', '台灣保健食品品牌', '台灣機車用品品牌'],
+  },
+];
 
-export const casesFor = (serviceSlug: string) => cases.filter((c) => c.services.includes(serviceSlug));
+export const casesFor = (serviceSlug: string) => photoCases.filter((c) => c.services.includes(serviceSlug));
+export const textCasesFor = (serviceSlug: string) => textCases.filter((c) => c.service === serviceSlug);

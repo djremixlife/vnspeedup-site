@@ -1,0 +1,11 @@
+---
+import type { textCases } from '../data/cases';
+interface Props { list: typeof textCases }
+const { list } = Astro.props;
+---
+{list.map((g) => (
+  <div class="text-cases">
+    <h3>{g.type}</h3>
+    <ul>{g.items.map((x) => <li>{x}</li>)}</ul>
+  </div>
+))}
