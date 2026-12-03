@@ -2,6 +2,7 @@ export const site = {
   name: 'VnSpeedUp',
   fullName: 'VnSpeedUp越南跨境加速器',
   url: 'https://vnspeedup.com',
+  address: 'Quận 7, Hồ Chí Minh, Việt Nam', // 越南辦公室（Andy 12/3；跟 limainow 頁尾同一寫法）
   email: 'service@vnspeedup.com',
   contact: 'Andy 吳皇慶',
   line: 'https://lin.ee/aIiqH9H',

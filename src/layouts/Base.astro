@@ -25,6 +25,7 @@ const orgLd = {
   alternateName: 'VN SpeedUp',
   url: site.url,
   email: site.email,
+  address: { '@type': 'PostalAddress', addressLocality: 'Quận 7', addressRegion: 'Hồ Chí Minh', addressCountry: 'VN' },
   logo: new URL('/images/logo.png', site.url).href,
   description: site.description,
   foundingDate: String(site.since),
@@ -98,6 +99,7 @@ const ldList = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) 
           <ul class="ftr-contact">
             <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
             <li><a href={site.line} rel="noopener" target="_blank">官方 LINE</a>・<a href={site.facebook} rel="noopener" target="_blank">Facebook</a></li>
+            <li lang="vi">{site.address}</li>
           </ul>
         </div>
         <div>
