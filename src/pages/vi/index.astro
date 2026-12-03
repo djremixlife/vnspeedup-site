@@ -9,6 +9,7 @@ const partners = [
   { icon: 'box', t: 'Nhà phân phối & đại lý', d: 'Muốn nhập khẩu hoặc phân phối sản phẩm của doanh nghiệp Đài Loan tại Việt Nam.' },
   { icon: 'building', t: 'Nhà máy & nhà cung cấp', d: 'Có năng lực gia công, sản xuất OEM/ODM và muốn nhận đơn hàng từ khách hàng Đài Loan.' },
   { icon: 'star', t: 'Đơn vị dịch vụ', d: 'Tổ chức sự kiện, địa điểm, quay phim chụp ảnh, KOL/KOC, dịch thuật, kế toán và pháp lý.' },
+  { icon: 'chat', t: 'Cộng đồng người Việt tại Đài Loan', d: 'KOL, quản trị viên hội nhóm và cửa hàng của người Việt tại Đài Loan, cùng hợp tác trong các dự án tiếp cận cộng đồng người Việt.' },
 ];
 ------
 <Base lang="vi" title="Giới thiệu bằng tiếng Việt" description={`VnSpeedUp thành lập năm ${site.since}, hỗ trợ doanh nghiệp Đài Loan vào thị trường Việt Nam và tìm kiếm đối tác Việt Nam: nhà phân phối, nhà máy và đơn vị dịch vụ.`}>
@@ -40,11 +41,6 @@ const partners = [
             <p>{s.d}</p>
           </div>
         ))}
-        <div class="card card-dash">
-          <div class="ic"><Icon name="more" /></div>
-          <h3>Hợp tác khác</h3>
-          <p>Doanh nghiệp Việt Nam muốn hợp tác với Đài Loan theo hình thức khác, hãy gửi email cho chúng tôi.</p>
-        </div>
       </div>
     </div>
   </section>
@@ -54,7 +50,7 @@ const partners = [
       <div class="cta-box">
         <div>
           <h2>Muốn trở thành đối tác của VnSpeedUp?</h2>
-          <p>Hãy gửi email giới thiệu ngắn về công ty, sản phẩm hoặc dịch vụ của bạn. Chúng tôi sẽ liên hệ lại khi có dự án phù hợp.</p>
+          <p>Hãy gửi email giới thiệu ngắn về công ty, sản phẩm hoặc dịch vụ của bạn, kể cả các hình thức hợp tác khác với Đài Loan. Chúng tôi sẽ liên hệ lại khi có dự án phù hợp.</p>
         </div>
         <a class="btn btn-primary" href={`mailto:${site.email}`}>{site.email}</a>
       </div>

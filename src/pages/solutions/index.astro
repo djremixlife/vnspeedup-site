@@ -9,6 +9,7 @@ import { steps, services, servicePath } from '../../data/services';
   <section class="page-hero">
     <div class="wrap">
       <h1>服務項目</h1>
+      <p class="lead">依你進越南的階段挑選：還在評估、準備設立、已經在營運，或想擴大規模</p>
     </div>
   </section>
 
@@ -21,6 +22,7 @@ import { steps, services, servicePath } from '../../data/services';
             <div class="sec-head" style="margin-bottom:16px">
               <div class="eyebrow">STEP {st.no}</div>
               <h2>{st.title}</h2>
+              {st.desc && <p>{st.desc}</p>}
             </div>
             <div class="grid grid-3">
               {list.map((s) => (
