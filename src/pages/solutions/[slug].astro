@@ -79,8 +79,9 @@ const jsonLd = {
       <aside class="aside">
         <div class="card">
           <p class="muted">參考起價</p>
-          <p class="from">{s.from}</p>
-          <p class="muted" style="margin-top:8px">實際費用依需求報價，以報價單上的金額為準</p>
+          {(Array.isArray(s.from) ? s.from : [s.from]).map((f) => <p class="from">{f}</p>)}
+          {s.fromNote && <p class="from-note">{s.fromNote}</p>}
+          <p class="muted" style="margin-top:8px">實際金額以正式報價單為準</p>
           <a class="btn btn-primary" style="margin-top:16px" href={contactPath}>聯絡我們</a>
         </div>
         {related.length > 0 && (
