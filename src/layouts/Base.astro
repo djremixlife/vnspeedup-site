@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { site, nav, contactPath } from '../data/site';
+import { services, servicePath } from '../data/services';
 
 interface Props {
   title: string;
@@ -91,16 +92,28 @@ const ldList = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) 
       <slot />
     </main>
     <footer class="ftr">
-      <div class="wrap ftr-row">
-        <nav class="ftr-links" aria-label="頁尾連結">
-          {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-          <a href="/vi/" lang="vi">Tiếng Việt</a>
-          <a href={contactPath}>聯絡我們</a>
-        </nav>
-        <div class="ftr-contact">
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-          <a href={site.line} rel="noopener" target="_blank">官方 LINE</a>
-          <a href={site.facebook} rel="noopener" target="_blank">Facebook</a>
+      <div class="wrap ftr-grid">
+        <div>
+          <img src="/images/logo.png" alt={site.fullName} width="180" height="27" class="ftr-logo" />
+          <ul class="ftr-contact">
+            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li><a href={site.line} rel="noopener" target="_blank">官方 LINE</a>・<a href={site.facebook} rel="noopener" target="_blank">Facebook</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="ftr-h">服務項目</p>
+          <ul class="ftr-2col">
+            {services.map((s) => <li><a href={servicePath(s.slug)}>{s.name}</a></li>)}
+            <li><a href={contactPath}>其他跨境合作</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="ftr-h">了解更多</p>
+          <ul>
+            {nav.filter((n) => n.href !== '/solutions/').map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            <li><a href="/vi/" lang="vi">Tiếng Việt</a></li>
+            <li><a href={contactPath}>聯絡我們</a></li>
+          </ul>
         </div>
       </div>
       <div class="wrap copyright">© {site.since}–{new Date().getFullYear()} {site.fullName}</div>
