@@ -4,7 +4,6 @@ export const site = {
   url: 'https://vnspeedup.com',
   address: 'Quận 7, Hồ Chí Minh, Việt Nam', // 越南辦公室（Andy 12/3；跟 limainow 頁尾同一寫法）
   email: 'service@vnspeedup.com',
-  contact: 'Andy 吳皇慶',
   line: 'https://lin.ee/aIiqH9H',
   facebook: 'https://www.facebook.com/vnspeedup/',
   ga: 'G-V04V1NNWRR', // Andy 自己的 GA4 串流（2026-10-15 確認）
@@ -17,6 +16,7 @@ export const site = {
 export const nav = [
   { href: '/about-us/', label: '關於我們' },
   { href: '/solutions/', label: '服務項目' },
+  { href: '/cases/', label: '合作案例' },
   { href: '/marketing-information/', label: '越南市場文章' },
   { href: '/qa/', label: '常見問答' },
 ];
