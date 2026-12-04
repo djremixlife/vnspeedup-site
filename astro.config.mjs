@@ -9,6 +9,7 @@ const BRAND = '/solutions/brand-operation/';
 const VISIT = '/solutions/vietnam-market-visit/';
 const ARTICLES = '/marketing-information/';
 const SHOP = '/如何在越南開店越南開店的注意事項/'; // 越南開店要準備的證照
+const PLATFORMS = '/越南電商平台top4排名，探索2021年越南電商市場/'; // 越南電商平台比較與入駐方式
 
 const redirects = {
   // 舊的電商服務頁（2020）→ 最接近的現行服務
@@ -34,7 +35,14 @@ const redirects = {
   // 2026-12-04 文章整併：食品衛生證書、GrabFood 兩篇併入「越南開店要準備的證照」
   '/想要在越南開店沒有哪麼容易知道餐廳要開食品衛': SHOP,
   '/越南grabfood註冊帳號攻略': SHOP,
-  '/越南化妝保養品市場2020': '/2021年越南化妝品市場，愛美的越南女性/',
+  // 2026-12-05 文章整併：平台攻略 6 篇併入「越南電商平台比較與入駐方式」
+  '/越南電商平台shopee、lazada、tiki新手攻略一2020': PLATFORMS,
+  '/越南電商平台shopee、lazada、tiki新手攻略二2020': PLATFORMS,
+  '/越南電商lazada攻略2020': PLATFORMS,
+  '/越南電商tiki攻略2020': PLATFORMS,
+  '/越南蝦皮shopee攻略2020': PLATFORMS,
+  '/vietnam-shopee': PLATFORMS,
+  '/越南化妝保養品市場2020':'/2021年越南化妝品市場，愛美的越南女性/',
   '/越南化妝品註冊攻略2020': '/越南化妝品聲報註冊攻略2020/',
   // 文章列表與分類
   '/blog': ARTICLES,
