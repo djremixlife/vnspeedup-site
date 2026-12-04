@@ -4,10 +4,11 @@ import sitemap from '@astrojs/sitemap';
 
 // 舊站（WordPress，2020～2021）網址 → 新網址。
 // GitHub Pages 不能做伺服器轉址，Astro 會產生帶 canonical 的轉址頁。
-// 31 篇文章、關於我們、常見問答、聯絡我們、/solutions/、/marketing-information/ 網址不變，不用轉。
+// 文章（31 篇整理中，被併掉的舊網址在下面轉址）、關於我們、常見問答、聯絡我們、/solutions/、/marketing-information/ 網址不變，不用轉。
 const BRAND = '/solutions/brand-operation/';
 const VISIT = '/solutions/vietnam-market-visit/';
 const ARTICLES = '/marketing-information/';
+const SHOP = '/如何在越南開店越南開店的注意事項/'; // 越南開店要準備的證照
 
 const redirects = {
   // 舊的電商服務頁（2020）→ 最接近的現行服務
@@ -29,7 +30,10 @@ const redirects = {
   '/total-solution/生活用品行業': '/solutions/',
   '/vietnam-marketing': '/solutions/',
   // 文章改過標題留下的舊網址（舊站 WordPress 自動 301，照搬）
-  '/如何在越南開店在越南開餐廳要申請食品安全衛生': '/想要在越南開店沒有哪麼容易知道餐廳要開食品衛/',
+  '/如何在越南開店在越南開餐廳要申請食品安全衛生': SHOP,
+  // 2026-12-04 文章整併：食品衛生證書、GrabFood 兩篇併入「越南開店要準備的證照」
+  '/想要在越南開店沒有哪麼容易知道餐廳要開食品衛': SHOP,
+  '/越南grabfood註冊帳號攻略': SHOP,
   '/越南化妝保養品市場2020': '/2021年越南化妝品市場，愛美的越南女性/',
   '/越南化妝品註冊攻略2020': '/越南化妝品聲報註冊攻略2020/',
   // 文章列表與分類

@@ -38,7 +38,10 @@ const jsonLd = {
     </section>
     <section>
       <div class="narrow">
-        <p class="old-note">這篇寫於 {p.data.pubDate.getFullYear()} 年，部分數據與法規可能已經改變；想知道現在的狀況，歡迎直接來問。</p>
+        {/* 2026 年起重寫過的文章（更新日期在 2026 年以後）不再顯示舊文提醒 */}
+        {(p.data.updatedDate ?? p.data.pubDate).getFullYear() < 2026 && (
+          <p class="old-note">這篇寫於 {p.data.pubDate.getFullYear()} 年，部分數據與法規可能已經改變；想知道現在的狀況，歡迎直接來問。</p>
+        )}
         <div class="prose" style="margin-top:28px"><Content /></div>
         {svc && <p style="margin-top:32px"><a class="link-arrow" href={servicePath(svc.slug)}>相關服務：{svc.name}</a></p>}
       </div>
