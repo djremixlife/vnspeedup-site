@@ -177,6 +177,7 @@ section:not(.sec-soft):not(.sec-mist) .card { border-color: var(--line); }
 .prose table { border-collapse: collapse; width: 100%; font-size: 15px; display: block; overflow-x: auto; }
 .prose th, .prose td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
 .prose th { background: var(--blue-mist); }
+.prose td:first-child { min-width: 7em; } /* 第一欄是項目名稱，避免「誰可以申請」這類短詞被拆行 */
 .old-note { background: var(--blue-mist); border: 1px solid var(--blue-line); border-radius: 10px; padding: 12px 16px; font-size: 14.5px; color: var(--body); }
 
 /* 常見問答 */
