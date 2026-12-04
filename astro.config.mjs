@@ -10,6 +10,9 @@ const VISIT = '/solutions/vietnam-market-visit/';
 const ARTICLES = '/marketing-information/';
 const SHOP = '/如何在越南開店越南開店的注意事項/'; // 越南開店要準備的證照
 const PLATFORMS = '/越南電商平台top4排名，探索2021年越南電商市場/'; // 越南電商平台比較與入駐方式
+const RETAIL = '/2021年越南通路市場概述/'; // 越南零售通路現況
+const DIGITAL = '/2021年越南行銷-越南資訊/'; // 越南數位行銷現況
+const INFLUENCER = '/vietnam-influencer-marketing/'; // 越南網紅行銷
 
 const redirects = {
   // 舊的電商服務頁（2020）→ 最接近的現行服務
@@ -42,6 +45,12 @@ const redirects = {
   '/越南電商tiki攻略2020': PLATFORMS,
   '/越南蝦皮shopee攻略2020': PLATFORMS,
   '/vietnam-shopee': PLATFORMS,
+  // 2026-12-05 文章整併：通路、行銷、網紅
+  '/越南通路前五名的越南超市': RETAIL,
+  '/2021年越南電商通路與實體通路近況與機會': RETAIL,
+  '/2021-2': DIGITAL,
+  '/越南手機使用者行為分析，掌握行銷的第一步': DIGITAL,
+  '/越南網紅對保養品市場影響力': INFLUENCER,
   '/越南化妝保養品市場2020':'/2021年越南化妝品市場，愛美的越南女性/',
   '/越南化妝品註冊攻略2020': '/越南化妝品聲報註冊攻略2020/',
   // 文章列表與分類
