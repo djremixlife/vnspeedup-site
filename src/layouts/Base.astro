@@ -67,6 +67,22 @@ const ldList = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) 
           function gtag() { dataLayer.push(arguments); }
           gtag('js', new Date());
           gtag('config', ga);
+          // LINE／Email 連結被點，記成 line_click／email_click（網站週報的「聯絡次數」讀這兩個）
+          document.addEventListener('click', function (e) {
+            var a = e.target.closest ? e.target.closest('a[href]') : null;
+            if (!a) return;
+            var h = a.getAttribute('href') || '', n = null;
+            if (/line\.me|lin\.ee/i.test(h)) n = 'line_click';
+            else if (/^mailto:/i.test(h)) n = 'email_click';
+            else if (/^tel:/i.test(h)) n = 'phone_click';
+            if (n) gtag('event', n, { link_url: h });
+          }, true);
+          // Fillout 表單送出成功時，嵌入框會傳 {type:'form_submit'} 給外層（Fillout 程式內建、官方文件沒寫）
+          // 只記「有送出」，不把訊息裡附帶的填答內容傳給 GA
+          window.addEventListener('message', function (e) {
+            if (!/(^|\.)fillout\.com$/i.test(new URL(e.origin || 'null', 'https://x.invalid').hostname)) return;
+            if (e.data && e.data.type === 'form_submit') gtag('event', 'form_submit', { form_tool: 'fillout' });
+          });
         </script>
       </>
     )}
