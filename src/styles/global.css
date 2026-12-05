@@ -73,7 +73,7 @@ section { padding: 80px 0; }
 .sec-head p { color: var(--body); margin-top: 8px; max-width: 46em; }
 
 /* 首頁首屏（C 版型）與內頁頁首 */
-.hero { padding: 80px 0 0; background: linear-gradient(#fff 0 62%, var(--blue-soft) 62% 100%); }
+.hero { padding: 80px 0 0; background: linear-gradient(to top, var(--blue-soft) 0 110px, #fff 110px); } /* 淺藍從流程表一半開始 */
 .hero-top { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: end; }
 .hero h1 { font-size: clamp(34px, 4.6vw, 58px); font-weight: 900; margin-top: 14px; letter-spacing: -.01em; }
 .hero h1 span, .page-hero h1 span { color: var(--blue); }
@@ -337,3 +337,9 @@ a.svc-card:hover .svc-img img { transform: scale(1.03); }
   .post-lines { grid-template-columns: 1fr; }
   .post-lines a { flex-direction: column; gap: 2px; }
 }
+/* 12/5 反 AI 味第 8、9 條：首屏與關於我們放自己的現場照（Drive「20240524_Chimei event」，已避開客戶 logo） */
+.hero-photo { margin: 40px 0 0; border-radius: 16px; overflow: hidden; aspect-ratio: 3 / 1; background: var(--blue-soft); }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+.hero-photo + .flow { margin-top: 24px; }
+.about-photo { width: 100%; border-radius: 12px; }
+@media (max-width: 960px) { .hero-photo { aspect-ratio: 16 / 9; margin-top: 28px; } }
