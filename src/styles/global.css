@@ -347,8 +347,15 @@ a.svc-card:hover .svc-img img { transform: scale(1.03); }
 .hero-band .wrap { position: relative; z-index: 1; }
 .hero-band .hero-top { grid-template-columns: 1fr; max-width: 520px; gap: 18px; }
 .hero-band + .wrap .flow { margin-top: -64px; position: relative; z-index: 2; }
-@media (max-width: 960px) {
-  /* 手機、平板：字在上、整張照片在下（照片上緣淡進白底），流程表疊在照片下緣 */
+@media (max-width: 960px) and (min-width: 601px) {
+  /* 平板：跟桌機一樣照片在右，但照片拉寬、字疊到照片淡出的那一段（Andy 12/5：右邊太空，字跟圖重疊沒關係） */
+  .hero-band { padding: 64px 0 104px; }
+  .hero-bg { width: 66%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%); mask-image: linear-gradient(90deg, transparent 0, #000 42%); }
+  .hero-band .hero-top { max-width: 440px; }
+  .hero-band + .wrap .flow { margin-top: -56px; }
+}
+@media (max-width: 600px) {
+  /* 手機：字在上、整張照片在下（照片上緣淡進白底），流程表疊在照片下緣 */
   .hero-band { display: flex; flex-direction: column-reverse; padding: 56px 0 0; }
   .hero-bg { position: static; width: 100%; height: auto; aspect-ratio: 3 / 2; max-height: 440px; margin-top: 8px;
     -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%); mask-image: linear-gradient(180deg, transparent 0, #000 22%); }
