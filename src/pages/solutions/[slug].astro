@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import CtaEnd from '../../components/CtaEnd.astro';
 import CaseCard from '../../components/CaseCard.astro';
+import Icon from '../../components/Icon.astro';
 import { casesFor } from '../../data/cases';
 import { services, bySlug, servicePath, steps, type Service } from '../../data/services';
 import { site, contactPath } from '../../data/site';
@@ -46,7 +47,7 @@ const jsonLd = {
         {s.blocks.map((b) => (
           <div>
             <h2>{b.title}</h2>
-            {b.items && <ul class="check">{b.items.map((x) => <li>{x}</li>)}</ul>}
+            {b.items && <ul class={b.kind === 'risk' ? 'warn' : b.kind === 'fact' ? 'dots' : 'check'}>{b.items.map((x) => <li>{x}</li>)}</ul>}
             {b.text && b.text.map((t) => <p style="margin-top:10px">{t}</p>)}
           </div>
         ))}
@@ -87,9 +88,9 @@ const jsonLd = {
         {related.length > 0 && (
           <div class="card">
             <h3>相關服務</h3>
-            <ul class="check" style="margin-top:10px">
-              {related.map((r) => <li><a class="link-arrow" href={servicePath(r.slug)}>{r.name}</a></li>)}
-              <li><a class="link-arrow" href="/solutions/">全部服務</a></li>
+            <ul class="arrow-list" style="margin-top:10px">
+              {related.map((r) => <li><a class="link-arrow" href={servicePath(r.slug)}>{r.name} <Icon name="arrow" size={16} /></a></li>)}
+              <li><a class="link-arrow" href="/solutions/">全部服務 <Icon name="arrow" size={16} /></a></li>
             </ul>
           </div>
         )}

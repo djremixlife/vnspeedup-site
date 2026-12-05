@@ -132,6 +132,13 @@ section:not(.sec-soft):not(.sec-mist) .card { border-color: var(--line); }
 .check li { position: relative; padding-left: 30px; color: var(--ink); }
 .check li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 16px; height: 16px; border-radius: 4px; background: var(--blue-soft); }
 .check li::after { content: ""; position: absolute; left: 7px; top: calc(.5em + 3px); width: 5px; height: 9px; border: solid var(--blue-ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+/* 12/5：打勾只用在「適合對象／包含項目」。風險用驚嘆號、資料用圓點、連結用箭頭、聯絡資料不加符號 */
+.warn, .dots, .arrow-list, .plain-list { list-style: none; display: grid; gap: 10px; }
+.warn li { position: relative; padding-left: 30px; }
+.warn li::before { content: "!"; position: absolute; left: 1px; top: .35em; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--blue-ink); color: var(--blue-ink); font: 800 12px/15px Inter, sans-serif; text-align: center; }
+.dots li { position: relative; padding-left: 20px; }
+.dots li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+.plain-list .lbl { color: var(--muted); display: inline-block; min-width: 7.5em; }
 
 /* 表格 */
 .tbl-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--blue-line); background: #fff; }
@@ -149,7 +156,7 @@ section:not(.sec-soft):not(.sec-mist) .card { border-color: var(--line); }
 /* 服務頁 */
 .svc-layout { display: grid; grid-template-columns: 1fr 320px; gap: 48px; align-items: start; }
 .svc-main > * + * { margin-top: 40px; }
-.svc-main h2 { font-size: 24px; margin-bottom: 14px; padding-left: 14px; border-left: 4px solid var(--blue); }
+.svc-main h2 { font-size: 24px; margin-bottom: 14px; } /* 12/5 拿掉左邊裝飾藍條（反 AI 味檢查） */
 .svc-main p { color: var(--ink); }
 .svc-main p + p, .svc-main p + ul, .svc-main ul + p { margin-top: 10px; }
 .position { background: var(--blue-mist); border: 1px solid var(--blue-line); border-radius: var(--radius); padding: 20px 22px; font-size: 17px; color: var(--head); }
@@ -167,7 +174,7 @@ section:not(.sec-soft):not(.sec-mist) .card { border-color: var(--line); }
 .post-item .meta { font-size: 13px; color: var(--muted); margin-top: 6px; }
 .prose { font-size: 17px; line-height: 1.9; }
 .prose > * + * { margin-top: 1em; }
-.prose h2 { font-size: 24px; margin-top: 1.8em; padding-left: 12px; border-left: 4px solid var(--blue); }
+.prose h2 { font-size: 24px; margin-top: 1.8em; }
 .prose h3 { font-size: 20px; margin-top: 1.5em; }
 .prose a { color: var(--blue-ink); text-decoration: underline; text-underline-offset: 3px; }
 .prose ul, .prose ol { padding-left: 1.4em; }
@@ -190,10 +197,13 @@ section:not(.sec-soft):not(.sec-mist) .card { border-color: var(--line); }
 .faq details > div { padding: 0 0 20px; color: var(--body); }
 
 /* 結尾 CTA */
-.cta-end { padding: 72px 0; }
-.cta-box { border: 1px solid var(--blue-line); border-left: 6px solid var(--blue); border-radius: var(--radius); padding: 32px 36px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; background: #fff; }
-.cta-box h2 { font-size: 26px; }
-.cta-box p { color: var(--body); margin-top: 4px; }
+/* 12/5 改整條品牌藍底白字（原本是白框＋左邊粗藍條）；底色用深一階藍，白字對比才夠 */
+.cta-end { padding: 64px 0; background: var(--blue-ink); color: #fff; }
+.cta-box { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.cta-box h2 { font-size: 26px; color: #fff; }
+.cta-box p { color: rgba(255,255,255,.88); margin-top: 4px; }
+.cta-box .btn-primary { background: #fff; color: var(--blue-ink); }
+.cta-box .btn-primary:hover { background: var(--blue-mist); }
 
 /* 表單 */
 .form-wrap { background: #fff; border: 1px solid var(--blue-line); border-radius: var(--radius); padding: 8px; min-height: 560px; }
@@ -238,11 +248,12 @@ section:not(.sec-soft):not(.sec-mist) .card { border-color: var(--line); }
   .grid-3, .grid-2 { grid-template-columns: 1fr; }
   .post-item { grid-template-columns: 1fr; }
   .post-item img { width: 100%; height: 160px; }
-    .cta-box { padding: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 .svc-main, .svc-layout > * { min-width: 0; }
 .tbl th[scope="row"] { min-width: 8em; }
+/* 12/5：中文詞不從中間拆（避免「人）」「購」單獨掉到下一行），只在空格、標點換行 */
+.tbl th, .tbl td { word-break: keep-all; }
 .tbl td:last-child { min-width: 12em; }
 .aside .from { font-size: 20px; font-weight: 700; color: var(--blue-ink); line-height: 1.5; margin-top: 4px; }
 .aside .from-note { font-size: 14px; color: var(--body); margin-top: 4px; text-wrap: pretty; }
