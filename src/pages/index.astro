@@ -22,7 +22,9 @@ const reasons = [
 ---
 <Base title={`${site.fullName}｜台灣企業進越南，從考察到落地`} noSuffix>
   <section class="hero">
-    <div class="wrap">
+    <div class="hero-band">
+      <img class="hero-bg" src="/images/hero-event.jpg" alt="" width="1800" height="750" fetchpriority="high" decoding="async" />
+      <div class="wrap">
       <div class="hero-top">
         <div>
           <div class="eyebrow">{site.fullName}</div>
@@ -36,9 +38,9 @@ const reasons = [
           </div>
         </div>
       </div>
-      <figure class="hero-photo">
-        <img src="/images/hero-event.jpg" alt="越南經銷商大會現場，VnSpeedUp 攝影團隊在宴會中拍攝" width="1800" height="750" fetchpriority="high" decoding="async" />
-      </figure>
+      </div>
+    </div>
+    <div class="wrap">
       <FlowTable />
     </div>
   </section>
