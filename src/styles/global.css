@@ -337,15 +337,22 @@ a.svc-card:hover .svc-img img { transform: scale(1.03); }
   .post-lines { grid-template-columns: 1fr; }
   .post-lines a { flex-direction: column; gap: 2px; }
 }
-/* 12/5 首屏背景條：胡志明市 Landmark 81 藍天（Pexels 8464898，攝影 Hiển Hồ，可商用免標註；Andy 選，地標有代表性）。
-   活動照有人臉、模糊後沒意義，已放棄。limainow 是深藍蓋白字，這裡用白色漸層蓋深字，兩站不像同一家 */
-.hero { padding: 0; background: var(--blue-soft); } /* 背景條下面直接接淺藍，不留白縫 */
-.hero-band { position: relative; overflow: hidden; padding: 72px 0 0; min-height: 660px; } /* Andy：整張照片要看得出是哪裡（大樓＋天際線＋天空），背景條加高 */
-.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; }
-.hero-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,.88) 0%, rgba(255,255,255,.55) 42%, rgba(255,255,255,.2) 100%); }
+/* 12/5 首屏：胡志明市 Landmark 81 藍天（Pexels 8464898，攝影 Hiển Hồ，可商用免標註；Andy 選，地標有代表性）。
+   Andy 照樣本定：文字（主標＋說明＋按鈕）全部靠左，照片放右半邊整張露出、左側淡進白底，不加白色蓋層。
+   活動照有人臉已放棄；limainow 是深藍蓋照片配白字，這裡是白底＋右側照片，兩站不像同一家 */
+.hero { padding: 0; background: var(--blue-soft); } /* 流程表下半接淺藍 */
+.hero-band { position: relative; overflow: hidden; padding: 88px 0 120px; background: #fff; }
+.hero-bg { position: absolute; top: 0; right: 0; width: 58%; height: 100%; object-fit: cover; object-position: center 42%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 38%); mask-image: linear-gradient(90deg, transparent 0, #000 38%); }
 .hero-band .wrap { position: relative; z-index: 1; }
-.hero-band + .wrap .flow { margin-top: -48px; position: relative; z-index: 2; }
+.hero-band .hero-top { grid-template-columns: 1fr; max-width: 520px; gap: 18px; }
+.hero-band + .wrap .flow { margin-top: -64px; position: relative; z-index: 2; }
 @media (max-width: 960px) {
-  .hero-band { padding: 56px 0 0; min-height: 640px; }
-  .hero-band::after { background: linear-gradient(180deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.8) 45%, rgba(255,255,255,.15) 100%); } /* 手機字在上半，照片露在下半 */
+  /* 手機、平板：字在上、整張照片在下（照片上緣淡進白底），流程表疊在照片下緣 */
+  .hero-band { display: flex; flex-direction: column-reverse; padding: 56px 0 0; }
+  .hero-bg { position: static; width: 100%; height: auto; aspect-ratio: 3 / 2; max-height: 440px; margin-top: 8px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%); mask-image: linear-gradient(180deg, transparent 0, #000 22%); }
+  .hero-band .wrap { width: 100%; } /* flex 直排時 margin:auto 會讓它縮到中間，要撐滿 */
+  .hero-band .hero-top { max-width: none; }
+  .hero-band + .wrap .flow { margin-top: -40px; }
 }
