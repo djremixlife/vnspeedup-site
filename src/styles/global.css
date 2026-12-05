@@ -340,12 +340,12 @@ a.svc-card:hover .svc-img img { transform: scale(1.03); }
 /* 12/5 首屏背景條：胡志明市 Landmark 81 藍天（Pexels 8464898，攝影 Hiển Hồ，可商用免標註；Andy 選，地標有代表性）。
    活動照有人臉、模糊後沒意義，已放棄。limainow 是深藍蓋白字，這裡用白色漸層蓋深字，兩站不像同一家 */
 .hero { padding: 0; background: var(--blue-soft); } /* 背景條下面直接接淺藍，不留白縫 */
-.hero-band { position: relative; overflow: hidden; padding: 80px 0 136px; }
-.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
-.hero-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,.93) 0%, rgba(255,255,255,.78) 45%, rgba(255,255,255,.62) 100%); }
+.hero-band { position: relative; overflow: hidden; padding: 72px 0 0; min-height: 660px; } /* Andy：整張照片要看得出是哪裡（大樓＋天際線＋天空），背景條加高 */
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; }
+.hero-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,.88) 0%, rgba(255,255,255,.55) 42%, rgba(255,255,255,.2) 100%); }
 .hero-band .wrap { position: relative; z-index: 1; }
-.hero-band + .wrap .flow { margin-top: -72px; position: relative; z-index: 2; }
+.hero-band + .wrap .flow { margin-top: -48px; position: relative; z-index: 2; }
 @media (max-width: 960px) {
-  .hero-band { padding: 56px 0 104px; }
-  .hero-band::after { background: rgba(255,255,255,.88); }
+  .hero-band { padding: 56px 0 0; min-height: 640px; }
+  .hero-band::after { background: linear-gradient(180deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.8) 45%, rgba(255,255,255,.15) 100%); } /* 手機字在上半，照片露在下半 */
 }
