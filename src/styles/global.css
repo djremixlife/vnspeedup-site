@@ -132,12 +132,10 @@ section:not(.sec-soft):not(.sec-mist) .card { border-color: var(--line); }
 .check li { position: relative; padding-left: 30px; color: var(--ink); }
 .check li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 16px; height: 16px; border-radius: 4px; background: var(--blue-soft); }
 .check li::after { content: ""; position: absolute; left: 7px; top: calc(.5em + 3px); width: 5px; height: 9px; border: solid var(--blue-ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }
-/* 12/5：打勾只用在「適合對象／包含項目」。風險用驚嘆號、資料用圓點、連結用箭頭、聯絡資料不加符號 */
-.warn, .dots, .arrow-list, .plain-list { list-style: none; display: grid; gap: 10px; }
+/* 12/5：打勾只用在「適合對象／包含項目」。風險用驚嘆號、連結用箭頭；市場資料（bare）與聯絡資料不加符號（Andy：什麼都不用） */
+.warn, .bare, .arrow-list, .plain-list { list-style: none; display: grid; gap: 10px; }
 .warn li { position: relative; padding-left: 30px; }
 .warn li::before { content: "!"; position: absolute; left: 1px; top: .35em; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--blue-ink); color: var(--blue-ink); font: 800 12px/15px Inter, sans-serif; text-align: center; }
-.dots li { position: relative; padding-left: 20px; }
-.dots li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
 .plain-list .lbl { color: var(--muted); display: inline-block; min-width: 7.5em; }
 
 /* 表格 */
@@ -300,3 +298,42 @@ a.svc-card:hover .svc-img img { transform: scale(1.03); }
 .video { position: relative; aspect-ratio: 16 / 9; margin: 8px 0 24px; border-radius: 12px; overflow: hidden; background: #000; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .nowrap { white-space: nowrap; }
+
+/* 12/5 反 AI 味 4～7 條 */
+/* 首頁「為什麼找」：三欄細線隔開，不包卡片、不放圖示方塊 */
+.reasons { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #C7D5FF; }
+.reasons > div { padding: 24px 28px 4px; }
+.reasons > div:first-child { padding-left: 0; }
+.reasons > div + div { border-left: 1px solid #C7D5FF; }
+.reasons h3 { font-size: 20px; margin-bottom: 8px; }
+.reasons p { color: var(--body); font-size: 16px; line-height: 1.7; text-wrap: pretty; }
+/* 首頁精選案例：一大兩小 */
+.case-feature { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; }
+.case-feature .case-card:first-child { grid-row: span 2; display: flex; flex-direction: column; }
+.case-feature .case-card:first-child .case-img { aspect-ratio: auto; flex: 1; min-height: 320px; }
+.case-feature .case-card:first-child h3 { font-size: 21px; }
+.case-feature .case-card:first-child p { font-size: 15px; }
+.case-feature .case-card:not(:first-child) .case-img { aspect-ratio: 16 / 9; }
+/* 首頁文章：標題＋更新日清單 */
+.post-lines { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; border-top: 1px solid #C7D5FF; }
+.post-lines li { border-bottom: 1px solid #C7D5FF; }
+.post-lines a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; }
+.post-lines .t { font-weight: 700; color: var(--head); font-size: 17px; }
+.post-lines .d { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.post-lines a:hover .t { color: var(--blue-ink); }
+/* 合作流程：直的時間軸（取代每步一張卡） */
+.steps { gap: 0; }
+.steps li { padding: 0 0 22px; border: 0; border-radius: 0; background: none; position: relative; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 17px; top: 38px; bottom: 2px; width: 2px; background: var(--blue-line); }
+.steps li:last-child { padding-bottom: 0; }
+.steps li::before { border-radius: 50%; background: #fff; border: 2px solid var(--blue); }
+@media (max-width: 760px) {
+  .reasons { grid-template-columns: 1fr; border-top: 0; }
+  .reasons > div, .reasons > div:first-child { padding: 18px 0; border-top: 1px solid #C7D5FF; }
+  .reasons > div + div { border-left: 0; }
+  .case-feature { grid-template-columns: 1fr; }
+  .case-feature .case-card:first-child { grid-row: auto; }
+  .case-feature .case-card:first-child .case-img { aspect-ratio: 4 / 3; min-height: 0; }
+  .post-lines { grid-template-columns: 1fr; }
+  .post-lines a { flex-direction: column; gap: 2px; }
+}

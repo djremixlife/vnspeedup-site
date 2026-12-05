@@ -47,7 +47,7 @@ const jsonLd = {
         {s.blocks.map((b) => (
           <div>
             <h2>{b.title}</h2>
-            {b.items && <ul class={b.kind === 'risk' ? 'warn' : b.kind === 'fact' ? 'dots' : 'check'}>{b.items.map((x) => <li>{x}</li>)}</ul>}
+            {b.items && <ul class={b.kind === 'risk' ? 'warn' : b.kind === 'fact' ? 'bare' : 'check'}>{b.items.map((x) => <li>{x}</li>)}</ul>}
             {b.text && b.text.map((t) => <p style="margin-top:10px">{t}</p>)}
           </div>
         ))}

@@ -11,7 +11,7 @@ export const steps: { key: Step; no: string; title: string; desc: string }[] = [
   { key: 'scale', no: '04', title: '擴大規模', desc: '代工採購、進出口與貿易合作' },
 ];
 
-// kind：清單要用什麼符號。不寫＝打勾（適合對象、包含項目）；risk＝風險、注意事項（驚嘆號）；fact＝市場資料（圓點）
+// kind：清單要用什麼符號。不寫＝打勾（適合對象、包含項目）；risk＝風險、注意事項（驚嘆號）；fact＝市場資料（不加符號）
 export type Block = { title: string; text?: string[]; items?: string[]; kind?: 'risk' | 'fact' };
 export type Table = { title?: string; head: string[]; rows: string[][]; notes?: string[] };
 

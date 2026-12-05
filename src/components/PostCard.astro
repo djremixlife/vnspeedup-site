@@ -3,7 +3,8 @@
 import type { CollectionEntry } from 'astro:content';
 interface Props { post: CollectionEntry<'blog'> }
 const { post } = Astro.props;
-const date = post.data.pubDate.toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Taipei' });
+const d = post.data.updatedDate ?? post.data.pubDate;
+const date = (post.data.updatedDate ? '更新於 ' : '') + d.toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Taipei' });
 ---
 <a class="post-card" href={`/${post.id}/`}>
   <div class="thumb">{post.data.image && <img src={post.data.image} alt="" loading="lazy" width="400" height="225" />}</div>
