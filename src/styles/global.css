@@ -212,7 +212,13 @@ section:not(.sec-soft):not(.sec-mist) .card { border-color: var(--line); }
 .ftr-logo { height: 26px; width: auto; }
 .ftr-h { font-weight: 700; color: var(--head); margin-bottom: 10px; }
 .ftr ul { list-style: none; display: grid; gap: 6px; color: var(--body); }
-.ftr .ftr-contact { margin-top: 16px; }
+.ftr .ftr-contact { margin-top: 16px; gap: 8px; }
+.ftr-contact li { display: grid; grid-template-columns: 16px 64px 1fr; gap: 8px; align-items: start; }
+.ftr-contact svg { color: var(--blue-ink); margin-top: 4px; }
+.ftr-k { color: var(--muted); font-size: 14px; }
+.ftr-contact a { color: var(--blue-ink); }
+.ftr-contact a:hover { text-decoration: underline; }
+.ftr-sub { color: var(--muted); font-size: 13px; }
 .ftr .ftr-2col { grid-template-columns: 1fr 1fr; column-gap: 24px; }
 .ftr a:hover { color: var(--blue-ink); }
 .copyright { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--blue-line); font-size: 13.5px; color: var(--muted); }

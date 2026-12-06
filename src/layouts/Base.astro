@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { site, nav, contactPath } from '../data/site';
 import { services, servicePath } from '../data/services';
+import Icon from '../components/Icon.astro';
 
 interface Props {
   title: string;
@@ -113,9 +114,10 @@ const ldList = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) 
         <div>
           <img src="/images/logo.png" alt={site.fullName} width="180" height="27" class="ftr-logo" />
           <ul class="ftr-contact">
-            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-            <li><a href={site.line} rel="noopener" target="_blank">官方 LINE</a>・<a href={site.facebook} rel="noopener" target="_blank">Facebook</a></li>
-            <li lang="vi">{site.address}</li>
+            <li><Icon name="mail" size={16} /><span class="ftr-k">Email</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li><Icon name="bubble" size={16} /><span class="ftr-k">LINE</span><a href={site.line} rel="noopener" target="_blank">官方帳號</a></li>
+            <li><Icon name="facebook" size={16} /><span class="ftr-k">Facebook</span><a href={site.facebook} rel="noopener" target="_blank">粉絲專頁</a></li>
+            <li><Icon name="pin" size={16} /><span class="ftr-k">地址</span><span>越南胡志明市第七郡<br /><span class="ftr-sub" lang="vi">{site.address}</span></span></li>
           </ul>
         </div>
         <div>
@@ -129,7 +131,6 @@ const ldList = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) 
           <p class="ftr-h">了解更多</p>
           <ul>
             {nav.filter((n) => n.href !== '/solutions/').map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-            <li><a href="/vi/" lang="vi">Tiếng Việt</a></li>
             <li><a href={contactPath}>聯絡我們</a></li>
           </ul>
         </div>
