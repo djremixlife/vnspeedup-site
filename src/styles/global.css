@@ -213,7 +213,7 @@ section:not(.sec-soft):not(.sec-mist) .card { border-color: var(--line); }
 .ftr-h { font-weight: 700; color: var(--head); margin-bottom: 10px; }
 .ftr ul { list-style: none; display: grid; gap: 6px; color: var(--body); }
 .ftr .ftr-contact { margin-top: 16px; gap: 8px; }
-.ftr-contact li { display: grid; grid-template-columns: 16px 64px 1fr; gap: 8px; align-items: start; }
+.ftr-contact li { display: grid; grid-template-columns: 16px 76px 1fr; gap: 8px; align-items: start; }
 .ftr-contact svg { color: var(--blue-ink); margin-top: 4px; }
 .ftr-k { color: var(--muted); font-size: 14px; }
 .ftr-contact a { color: var(--blue-ink); }
