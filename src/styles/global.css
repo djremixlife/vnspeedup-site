@@ -218,7 +218,8 @@ section:not(.sec-soft):not(.sec-mist) .card { border-color: var(--line); }
 .ftr-k { color: var(--muted); font-size: 14px; }
 .ftr-contact a { color: var(--blue-ink); }
 .ftr-contact a:hover { text-decoration: underline; }
-.ftr-sub { color: var(--muted); font-size: 13px; }
+.ftr-qr { display: block; width: 96px; height: 96px; margin-top: 8px; border: 1px solid var(--blue-line); border-radius: 8px; padding: 4px; background: #fff; image-rendering: pixelated; }
+@media (hover: none), (max-width: 600px) { .ftr-qr { display: none; } }
 .ftr .ftr-2col { grid-template-columns: 1fr 1fr; column-gap: 24px; }
 .ftr a:hover { color: var(--blue-ink); }
 .copyright { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--blue-line); font-size: 13.5px; color: var(--muted); }
