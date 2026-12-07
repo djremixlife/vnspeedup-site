@@ -101,7 +101,7 @@ const ldList = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) 
           {nav.map((n) => (
             <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
           ))}
-          <a class="lang" href="/vi/" lang="vi" aria-current={path.startsWith('/vi/') ? 'page' : undefined}>Tiếng Việt</a>
+          <a class="lang" href="/vi/" lang="vi" aria-current={path.startsWith('/vi/') ? 'page' : undefined}><Icon name="globe" size={16} />Tiếng Việt</a>
           <a href={contactPath} class="btn btn-primary nav-cta">聯絡我們</a>
         </nav>
       </div>

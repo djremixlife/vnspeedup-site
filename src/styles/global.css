@@ -62,6 +62,7 @@ a:focus-visible, .btn:focus-visible, summary:focus-visible { outline: 3px solid 
 .site-nav { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 500; }
 .site-nav a:not(.btn):hover, .site-nav a[aria-current="page"]:not(.btn) { color: var(--blue-ink); }
 .site-nav .lang { color: var(--muted); font-family: "Be Vietnam Pro", sans-serif; }
+.site-nav .lang { display: inline-flex; align-items: center; gap: 6px; }
 .nav-toggle, .nav-burger { display: none; }
 
 /* 區塊 */
