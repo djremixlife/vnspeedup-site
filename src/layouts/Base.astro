@@ -115,7 +115,7 @@ const ldList = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) 
           <img src="/images/logo.png" alt={site.fullName} width="180" height="27" class="ftr-logo" />
           <ul class="ftr-contact">
             <li><Icon name="mail" size={16} /><span class="ftr-k">Email</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
-            <li><Icon name="bubble" size={16} /><span class="ftr-k">LINE</span><span><a href={site.line} rel="noopener" target="_blank">官方帳號</a><img class="ftr-qr" src="/images/line-qr.png" alt="VnSpeedUp LINE 官方帳號 QR code" width="96" height="96" loading="lazy" /></span></li>
+            <li><Icon name="bubble" size={16} /><span class="ftr-k">LINE</span><a href={site.line} rel="noopener" target="_blank">官方帳號</a></li>
             <li><Icon name="facebook" size={16} /><span class="ftr-k">Facebook</span><a href={site.facebook} rel="noopener" target="_blank">粉絲專頁</a></li>
             <li><Icon name="pin" size={16} /><span class="ftr-k">地址</span><span lang="vi">{site.address}</span></li>
           </ul>
