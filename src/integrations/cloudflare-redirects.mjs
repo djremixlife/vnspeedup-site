@@ -31,7 +31,12 @@ export default function cloudflareRedirects(redirects) {
     hooks: {
       'astro:build:done': async ({ dir, logger }) => {
         if (isPreview()) return;
-        const lines = buildRedirectLines(redirects);
+        // Search Console 驗證檔：Cloudflare 會把 .html 結尾 308 轉到沒有 .html 的網址，
+        // Google 要原網址直接回 200，所以用 200（改寫、不轉址）把原網址接到同一個檔。
+        const lines = [
+          '/googlec6859987ae763dbe.html /googlec6859987ae763dbe 200',
+          ...buildRedirectLines(redirects),
+        ];
         await writeFile(new URL('_redirects', dir), lines.join('\n') + '\n', 'utf-8');
         logger.info(`_redirects：${Object.keys(redirects).length} 個舊網址、${lines.length} 行`);
       },
