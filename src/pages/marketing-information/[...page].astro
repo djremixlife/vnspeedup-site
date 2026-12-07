@@ -16,7 +16,7 @@ const { page } = Astro.props;
 const pages = Array.from({ length: page.lastPage }, (_, i) => i + 1);
 const href = (n: number) => (n === 1 ? '/marketing-information/' : `/marketing-information/${n}/`);
 ---
-<Base title={page.currentPage === 1 ? '越南市場文章' : `越南市場文章（第 ${page.currentPage} 頁）`} description="越南市場、電商、行銷與經商環境相關文章，給準備進入越南的企業參考。">
+<Base title={page.currentPage === 1 ? '越南市場文章' : `越南市場文章（第 ${page.currentPage} 頁）`} description={page.currentPage === 1 ? '越南市場、電商、行銷與經商環境相關文章，給準備進入越南的企業參考。' : `越南市場、電商、行銷與經商環境相關文章（第 ${page.currentPage} 頁），給準備進入越南的企業參考。`}>
   <section class="page-hero">
     <div class="wrap">
       <h1>越南市場文章</h1>

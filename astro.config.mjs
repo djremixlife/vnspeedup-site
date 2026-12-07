@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import cloudflareRedirects, { isPreview } from './src/integrations/cloudflare-redirects.mjs';
 
 // 舊站（WordPress，2020～2021）網址 → 新網址。
 // GitHub Pages 不能做伺服器轉址，Astro 會產生帶 canonical 的轉址頁。
@@ -83,7 +84,10 @@ export default defineConfig({
   site: 'https://vnspeedup.com',
   trailingSlash: 'always',
   redirects,
+  // 正式版：轉址交給 Cloudflare 的 _redirects（真正 301），不產生轉址網頁；預覽版照舊產生
+  build: { redirects: isPreview() },
   integrations: [
+    cloudflareRedirects(redirects),
     sitemap({
       filter: (page) => !Object.keys(redirects).some((r) => decodeURI(page).replace(/\/$/, '').endsWith(r)),
     }),
