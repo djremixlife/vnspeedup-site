@@ -16,21 +16,21 @@ export const caseTypes: CaseType[] = ['活動展演', '品牌行銷', '影像拍
 
 export const photoCases: PhotoCase[] = [
   // 化工集團：Drive「20240524_Chimei event」場佈照 IMG_4945
-  { name: '台灣上市化工集團', type: '活動展演', desc: '經銷商大會企劃執行，胡志明、河內兩地舉辦。', img: 'chemical-dealer-event', services: ['event-planning'] },
+  { name: '台灣上市化工集團', type: '活動展演', desc: '經銷商大會企劃執行，胡志明、河內兩地舉辦', img: 'chemical-dealer-event', services: ['event-planning'] },
   // 觀光處：Notion 案例庫的大合照（limainow 用的是別張）
-  { name: '台灣駐越機構', type: '活動展演', desc: '推廣台灣觀光的台越交流晚宴。', img: 'taiwan-tourism-dinner', services: ['event-planning'] },
+  { name: '台灣駐越機構', type: '活動展演', desc: '推廣台灣觀光的台越交流晚宴', img: 'taiwan-tourism-dinner', services: ['event-planning'] },
   // 平陽中秋：Drive「平陽晚會_20230924／魔術師」影片截圖
-  { name: '越南台灣商會', type: '活動展演', desc: '中秋台灣夜市美食節的舞台節目與現場執行。', img: 'binh-duong-mid-autumn', services: ['event-planning'] },
-  { name: '日系購物 App', type: '品牌行銷', desc: '越南網紅合作與短影音推廣。', img: 'shopping-app-influencer', services: ['brand-operation'] },
-  { name: '越南連鎖復健科診所', type: '品牌行銷', desc: '診所網路行銷與社群經營。', img: 'clinic-marketing', services: ['brand-operation'] },
+  { name: '越南台灣商會', type: '活動展演', desc: '中秋台灣夜市美食節的舞台節目與現場執行', img: 'binh-duong-mid-autumn', services: ['event-planning'] },
+  { name: '日系購物 App', type: '品牌行銷', desc: '越南網紅合作與短影音推廣', img: 'shopping-app-influencer', services: ['brand-operation'] },
+  { name: '越南連鎖復健科診所', type: '品牌行銷', desc: '診所網路行銷與社群經營', img: 'clinic-marketing', services: ['brand-operation'] },
   // 房產：首望 DWELL 官網 isnila.com 首頁截圖（12/3 Andy：不放他本人的影片畫面，對方同意放網站截圖）
-  { name: '越南房地產公司', type: '品牌行銷', desc: '官網建置維運、房產投資影片與網路推廣。', img: 'real-estate-marketing', services: ['brand-operation'] },
+  { name: '越南房地產公司', type: '品牌行銷', desc: '官網建置維運、房產投資影片與網路推廣', img: 'real-estate-marketing', services: ['brand-operation'] },
   // 影像拍攝：Drive「越南影像拍攝作品」158／159／160／2778／2791
-  { name: '越南咖啡工廠', type: '影像拍攝', desc: '原料、製程到出貨的工廠介紹影片，含空拍。', img: 'film-coffee-factory', services: ['factory-photography'] },
-  { name: '越南精密加工工廠', type: '影像拍攝', desc: '縫紉機零件加工廠的設備與製程介紹影片。', img: 'film-precision-machining', services: ['factory-photography'] },
-  { name: '越南金屬包裝工廠', type: '影像拍攝', desc: '自動化產線製造流程影片，含空拍。', img: 'film-metal-packaging', services: ['factory-photography'] },
-  { name: '越南咖啡設備展', type: '影像拍攝', desc: '展會現場與沖煮示範的紀錄影片。', img: 'film-coffee-expo', services: ['factory-photography'] },
-  { name: '餐飲品牌活動', type: '影像拍攝', desc: '試吃與抽獎活動的現場紀錄影片。', img: 'film-dining-event', services: ['factory-photography'] },
+  { name: '越南咖啡工廠', type: '影像拍攝', desc: '原料、製程到出貨的工廠介紹影片，含空拍', img: 'film-coffee-factory', services: ['factory-photography'] },
+  { name: '越南精密加工工廠', type: '影像拍攝', desc: '縫紉機零件加工廠的設備與製程介紹影片', img: 'film-precision-machining', services: ['factory-photography'] },
+  { name: '越南金屬包裝工廠', type: '影像拍攝', desc: '自動化產線製造流程影片，含空拍', img: 'film-metal-packaging', services: ['factory-photography'] },
+  { name: '越南咖啡設備展', type: '影像拍攝', desc: '展會現場與沖煮示範的紀錄影片', img: 'film-coffee-expo', services: ['factory-photography'] },
+  { name: '餐飲品牌活動', type: '影像拍攝', desc: '試吃與抽獎活動的現場紀錄影片', img: 'film-dining-event', services: ['factory-photography'] },
 ];
 
 /** 首頁放 3 個，三種類型各一 */
